@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Times New Roman', 'serif'],
-        headline: ['Times New Roman', 'serif'],
+        body: ['"Patrick Hand"', 'cursive'],
+        headline: ['"Patrick Hand"', 'cursive'],
         code: ['monospace'],
       },
       colors: {
