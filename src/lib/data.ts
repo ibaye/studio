@@ -15,6 +15,7 @@ export type Student = {
   name: string;
   class: string;
   level: 'SD' | 'SMP' | 'SMA';
+  registrationDate: Date;
 };
 
 export type Admin = {
@@ -37,10 +38,10 @@ export const admins: Admin[] = [
 ];
 
 export const students: Student[] = [
-  { id: 'student-1', nis: '1001', name: 'Budi Hartono', class: '5A', level: 'SD' },
-  { id: 'student-2', nis: '2002', name: 'Citra Lestari', class: '8B', level: 'SMP' },
-  { id: 'student-3', nis: '3003', name: 'Dian Saputra', class: '11 IPA 1', level: 'SMA' },
-  { id: 'student-4', nis: '1004', name: 'Eka Wijaya', class: '6C', level: 'SD' },
+  { id: 'student-1', nis: '1001', name: 'Budi Hartono', class: '5A', level: 'SD', registrationDate: new Date('2023-01-10') },
+  { id: 'student-2', nis: '2002', name: 'Citra Lestari', class: '8B', level: 'SMP', registrationDate: new Date('2023-02-15') },
+  { id: 'student-3', nis: '3003', name: 'Dian Saputra', class: '11 IPA 1', level: 'SMA', registrationDate: new Date('2023-03-20') },
+  { id: 'student-4', nis: '1004', name: 'Eka Wijaya', class: '6C', level: 'SD', registrationDate: new Date('2023-04-25') },
 ];
 
 export const books: Book[] = [

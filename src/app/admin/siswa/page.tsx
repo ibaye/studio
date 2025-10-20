@@ -38,11 +38,16 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
-import { PlusCircle } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { CalendarIcon, PlusCircle } from "lucide-react";
 import { students as initialStudents, type Student } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
+import { id as indonesia } from 'date-fns/locale';
 
 const levelColors: { [key: string]: string } = {
   SD: 'bg-yellow-200 text-yellow-800',
@@ -55,6 +60,7 @@ const formSchema = z.object({
   name: z.string().min(1, { message: 'Nama siswa tidak boleh kosong.' }),
   level: z.enum(['SD', 'SMP', 'SMA'], { required_error: 'Pilih jenjang yang sesuai.' }),
   class: z.string().min(1, { message: 'Kelas tidak boleh kosong.' }),
+  registrationDate: z.date({ required_error: 'Tanggal daftar tidak boleh kosong.' }),
 });
 
 export default function ManageStudentsPage() {
@@ -171,6 +177,47 @@ export default function ManageStudentsPage() {
                     </FormItem>
                   )}
                 />
+                <FormField
+                  control={form.control}
+                  name="registrationDate"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                      <FormLabel>Tanggal Pendaftaran</FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant={"outline"}
+                              className={cn(
+                                "w-full pl-3 text-left font-normal",
+                                !field.value && "text-muted-foreground"
+                              )}
+                            >
+                              {field.value ? (
+                                format(field.value, "PPP", { locale: indonesia })
+                              ) : (
+                                <span>Pilih tanggal</span>
+                              )}
+                              <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar
+                            mode="single"
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            disabled={(date) =>
+                              date > new Date() || date < new Date("1900-01-01")
+                            }
+                            initialFocus
+                          />
+                        </PopoverContent>
+                      </Popover>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 <DialogFooter>
                   <Button type="submit">Simpan Siswa</Button>
                 </DialogFooter>
@@ -187,6 +234,7 @@ export default function ManageStudentsPage() {
               <TableHead>Nama Siswa</TableHead>
               <TableHead>Jenjang</TableHead>
               <TableHead>Kelas</TableHead>
+              <TableHead>Tanggal Daftar</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -200,6 +248,7 @@ export default function ManageStudentsPage() {
                   </Badge>
                 </TableCell>
                 <TableCell>{student.class}</TableCell>
+                <TableCell>{format(student.registrationDate, 'PPP', { locale: indonesia })}</TableCell>
               </TableRow>
             ))}
           </TableBody>
