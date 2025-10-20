@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { type Book } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { FilePenLine, Trash2, BookUp } from 'lucide-react';
+import { Pencil, Trash, BookUp } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 interface BookCardProps {
@@ -57,8 +57,8 @@ export function BookCard({ book, role }: BookCardProps) {
         <div className="w-full text-sm text-muted-foreground">Tersedia: {book.stock}</div>
         {role === 'admin' ? (
           <div className="flex w-full gap-2">
-            <Button variant="outline" size="sm" className="w-full"><FilePenLine className="mr-1 h-4 w-4"/> Edit</Button>
-            <Button variant="destructive" size="sm" className="w-full"><Trash2 className="mr-1 h-4 w-4"/> Hapus</Button>
+            <Button variant="outline" size="sm" className="w-full"><Pencil className="mr-1 h-4 w-4"/> Edit</Button>
+            <Button variant="destructive" size="sm" className="w-full"><Trash className="mr-1 h-4 w-4"/> Hapus</Button>
           </div>
         ) : (
           <Button className="w-full" onClick={handleBorrow} disabled={book.stock === 0}>
