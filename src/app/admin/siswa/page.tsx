@@ -39,7 +39,7 @@ import {
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { PlusCircle } from "lucide-react";
-import { students } from "@/lib/data";
+import { students as initialStudents, type Student } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
@@ -59,6 +59,7 @@ const formSchema = z.object({
 
 export default function ManageStudentsPage() {
   const [open, setOpen] = useState(false);
+  const [students, setStudents] = useState<Student[]>(initialStudents);
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -71,8 +72,13 @@ export default function ManageStudentsPage() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // This is a mock submission. In a real app, you'd call an API.
-    console.log(values);
+    const newStudent: Student = {
+      id: `student-${Date.now()}`, // Generate a unique ID
+      ...values,
+    };
+    
+    setStudents(currentStudents => [...currentStudents, newStudent]);
+
     toast({
       title: 'Siswa Ditambahkan!',
       description: `${values.name} telah berhasil didaftarkan.`,
