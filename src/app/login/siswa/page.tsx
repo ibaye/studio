@@ -11,7 +11,7 @@ export default function StudentLoginPage() {
             <Logo />
           </div>
           <CardTitle className="text-2xl font-headline">Login Siswa</CardTitle>
-          <CardDescription>Masuk dengan NIS untuk melihat dan meminjam buku.</CardDescription>
+          <CardDescription>Masuk untuk melihat dan meminjam buku.</CardDescription>
         </CardHeader>
         <CardContent>
           <StudentLoginForm />

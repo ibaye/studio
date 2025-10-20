@@ -8,11 +8,10 @@ import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { students } from '@/lib/data';
 import { LogIn } from 'lucide-react';
 
 const formSchema = z.object({
-  nis: z.string().min(1, { message: 'NIS tidak boleh kosong.' }),
+  username: z.string().min(1, { message: 'Username tidak boleh kosong.' }),
   password: z.string().min(1, { message: 'Password tidak boleh kosong.' }),
 });
 
@@ -23,15 +22,14 @@ export function StudentLoginForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      nis: '',
+      username: '',
       password: '',
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     // Mock authentication
-    const studentExists = students.some(s => s.nis === values.nis);
-    if (studentExists && values.password === 'password') { // Using a generic password for all students
+    if (values.username === 'user123' && values.password === '123456789') {
       toast({
         title: 'Login Berhasil!',
         description: 'Selamat datang di perpustakaan BukuKita.',
@@ -41,7 +39,7 @@ export function StudentLoginForm() {
       toast({
         variant: 'destructive',
         title: 'Login Gagal',
-        description: 'NIS atau password salah.',
+        description: 'Username atau password salah.',
       });
     }
   }
@@ -51,12 +49,12 @@ export function StudentLoginForm() {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         <FormField
           control={form.control}
-          name="nis"
+          name="username"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>NIS (Nomor Induk Siswa)</FormLabel>
+              <FormLabel>Username</FormLabel>
               <FormControl>
-                <Input placeholder="Masukkan NIS Anda" {...field} />
+                <Input placeholder="Masukkan username Anda" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

@@ -29,10 +29,10 @@ export function AdminLoginForm() {
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     // Mock authentication
-    if (values.username === 'pustakawan' && values.password === 'password') {
+    if (values.username === 'user123' && values.password === '123456789') {
       toast({
         title: 'Login Berhasil!',
-        description: 'Selamat datang kembali, Pustakawan.',
+        description: 'Selamat datang kembali, Admin.',
       });
       router.push('/admin/dashboard');
     } else {
