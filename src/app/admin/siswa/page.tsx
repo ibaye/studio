@@ -118,6 +118,19 @@ export default function ManageStudentsPage() {
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
                 <FormField
                   control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Nama Lengkap</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Contoh: Fajar Ramadhan" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
                   name="nis"
                   render={({ field }) => (
                     <FormItem>
@@ -129,14 +142,14 @@ export default function ManageStudentsPage() {
                     </FormItem>
                   )}
                 />
-                <FormField
+                 <FormField
                   control={form.control}
-                  name="name"
+                  name="class"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Nama Lengkap</FormLabel>
+                      <FormLabel>Kelas</FormLabel>
                       <FormControl>
-                        <Input placeholder="Contoh: Fajar Ramadhan" {...field} />
+                        <Input placeholder="Contoh: 12 IPS 2" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -160,19 +173,6 @@ export default function ManageStudentsPage() {
                           <SelectItem value="SMA">SMA</SelectItem>
                         </SelectContent>
                       </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="class"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Kelas</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Contoh: 12 IPS 2" {...field} />
-                      </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -230,24 +230,24 @@ export default function ManageStudentsPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>NIS</TableHead>
               <TableHead>Nama Siswa</TableHead>
-              <TableHead>Jenjang</TableHead>
+              <TableHead>NIS</TableHead>
               <TableHead>Kelas</TableHead>
+              <TableHead>Jenjang</TableHead>
               <TableHead>Tanggal Daftar</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {students.map(student => (
               <TableRow key={student.id}>
-                <TableCell className="font-mono">{student.nis}</TableCell>
                 <TableCell className="font-medium">{student.name}</TableCell>
+                <TableCell className="font-mono">{student.nis}</TableCell>
+                <TableCell>{student.class}</TableCell>
                 <TableCell>
                   <Badge variant="outline" className={`border-0 ${levelColors[student.level]}`}>
                     {student.level}
                   </Badge>
                 </TableCell>
-                <TableCell>{student.class}</TableCell>
                 <TableCell>{format(student.registrationDate, 'PPP', { locale: indonesia })}</TableCell>
               </TableRow>
             ))}
