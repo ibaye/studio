@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "landing-banner-1",
+      "description": "Ilustrasi ceria anak-anak membaca buku di bawah pohon.",
+      "imageUrl": "https://images.unsplash.com/photo-1533029764620-40021530b1aa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxraWRzJTIwcmVhZGluZ3xlbnwwfHx8fDE3NjA4ODM2OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kids reading"
+    },
+    {
+      "id": "book-cover-1",
+      "description": "Sampul buku petualangan fantasi.",
+      "imageUrl": "https://images.unsplash.com/photo-1509426361248-10e395dee572?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYW50YXN5JTIwYm9va3xlbnwwfHx8fDE3NjA5MDcxNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fantasy book"
+    },
+    {
+      "id": "book-cover-2",
+      "description": "Sampul buku sains anak-anak.",
+      "imageUrl": "https://images.unsplash.com/photo-1760035288745-28882f64d1b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzY2llbmNlJTIwYm9va3xlbnwwfHx8fDE3NjA5NzUxODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "science book"
+    },
+    {
+      "id": "book-cover-3",
+      "description": "Sampul buku novel remaja.",
+      "imageUrl": "https://images.unsplash.com/photo-1702285630048-0594da47cf4e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0ZWVuJTIwbm92ZWx8ZW58MHx8fHwxNzYwOTc1MTg5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "teen novel"
+    },
+    {
+      "id": "book-cover-4",
+      "description": "Sampul buku sejarah.",
+      "imageUrl": "https://images.unsplash.com/photo-1515325595179-59cd5262ca53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoaXN0b3J5JTIwYm9va3xlbnwwfHx8fDE3NjA4NTU4NjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "history book"
+    },
+    {
+      "id": "book-cover-5",
+      "description": "Sampul buku pelajaran matematika.",
+      "imageUrl": "https://images.unsplash.com/photo-1708011271935-3e109df56fe0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYXRoJTIwYm9va3xlbnwwfHx8fDE3NjA5NzUxODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "math book"
+    },
+    {
+      "id": "book-cover-6",
+      "description": "Sampul buku cerita bergambar.",
+      "imageUrl": "https://images.unsplash.com/photo-1608120663473-a4aa3472786b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwaWN0dXJlJTIwYm9va3xlbnwwfHx8fDE3NjA5NzUxODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "picture book"
+    },
+    {
+      "id": "book-cover-7",
+      "description": "Sampul buku biografi.",
+      "imageUrl": "https://images.unsplash.com/photo-1582739010387-0b49ea2adaf6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiaW9ncmFwaHklMjBib29rfGVufDB8fHx8MTc2MDg4MzI5NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "biography book"
+    },
+    {
+      "id": "book-cover-8",
+      "description": "Sampul buku puisi.",
+      "imageUrl": "https://images.unsplash.com/photo-1561981898-9c83401e4cfd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwb2V0cnklMjBib29rfGVufDB8fHx8MTc2MDg4NDU0NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "poetry book"
+    },
+    {
+      "id": "book-cover-default",
+      "description": "Sampul buku generik.",
+      "imageUrl": "https://images.unsplash.com/photo-1621351183012-e2f9972dd9bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxib29rJTIwY292ZXJ8ZW58MHx8fHwxNzYwOTI5Njc1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "book cover"
+    }
+  ]
 }
