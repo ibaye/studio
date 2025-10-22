@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['"Patrick Hand"', 'cursive'],
-        headline: ['"Patrick Hand"', 'cursive'],
+        body: ['"Nunito"', 'sans-serif'],
+        headline: ['"Nunito"', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
