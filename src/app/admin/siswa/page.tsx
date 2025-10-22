@@ -43,7 +43,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { CalendarIcon, PlusCircle } from "lucide-react";
 import { students as initialStudents, type Student } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
@@ -56,10 +56,10 @@ const levelColors: { [key: string]: string } = {
 };
 
 const formSchema = z.object({
-  nis: z.string().min(1, { message: 'NIS tidak boleh kosong.' }),
   name: z.string().min(1, { message: 'Nama siswa tidak boleh kosong.' }),
-  level: z.enum(['SD', 'SMP', 'SMA'], { required_error: 'Pilih jenjang yang sesuai.' }),
+  nis: z.string().min(1, { message: 'NIS tidak boleh kosong.' }),
   class: z.string().min(1, { message: 'Kelas tidak boleh kosong.' }),
+  level: z.enum(['SD', 'SMP', 'SMA'], { required_error: 'Pilih jenjang yang sesuai.' }),
   registrationDate: z.date({ required_error: 'Tanggal daftar tidak boleh kosong.' }),
 });
 
@@ -67,6 +67,10 @@ export default function ManageStudentsPage() {
   const [open, setOpen] = useState(false);
   const [students, setStudents] = useState<Student[]>(initialStudents);
   const { toast } = useToast();
+
+  const sortedStudents = useMemo(() => {
+    return [...students].sort((a, b) => b.registrationDate.getTime() - a.registrationDate.getTime());
+  }, [students]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -238,7 +242,7 @@ export default function ManageStudentsPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {students.map(student => (
+            {sortedStudents.map(student => (
               <TableRow key={student.id}>
                 <TableCell className="font-medium">{student.name}</TableCell>
                 <TableCell className="font-mono">{student.nis}</TableCell>
