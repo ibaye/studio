@@ -45,13 +45,13 @@ export const students: Student[] = [
 ];
 
 export const books: Book[] = [
-  { id: 'book-1', title: 'Petualangan di Negeri Awan', author: 'Andi F.', publisher: 'Gramedia', year: 2022, category: 'SD', stock: 5, coverImageId: 'book-cover-1' },
-  { id: 'book-2', title: 'Mengenal Tata Surya', author: 'Dr. Rina', publisher: 'Erlangga', year: 2021, category: 'SD', stock: 3, coverImageId: 'book-cover-2' },
-  { id: 'book-3', title: 'Senja di Ujung Cakrawala', author: 'Dewi K.', publisher: 'Mizan', year: 2020, category: 'SMP', stock: 7, coverImageId: 'book-cover-3' },
-  { id: 'book-4', title: 'Sejarah Kemerdekaan Indonesia', author: 'Prof. B.S.', publisher: 'Balai Pustaka', year: 2018, category: 'SMA', stock: 4, coverImageId: 'book-cover-4' },
-  { id: 'book-5', title: 'Matematika Dasar untuk Semua', author: 'Tim Eduka', publisher: 'Penerbit ITB', year: 2023, category: 'Umum', stock: 10, coverImageId: 'book-cover-5' },
-  { id: 'book-6', title: 'Kumpulan Dongeng Nusantara', author: 'Cerita Rakyat', publisher: 'Bintang Pustaka', year: 2019, category: 'SD', stock: 8, coverImageId: 'book-cover-6' },
-  { id: 'book-7', title: 'Biografi Pahlawan Revolusi', author: 'Tim Sejarawan', publisher: 'Kompas', year: 2017, category: 'SMA', stock: 2, coverImageId: 'book-cover-7' },
+  { id: 'book-1', title: 'Petualangan di Negeri Awan', author: 'Andi F.', publisher: 'Gramedia', year: 2022, category: 'SD', stock: 6, coverImageId: 'book-cover-1' },
+  { id: 'book-2', title: 'Mengenal Tata Surya', author: 'Dr. Rina', publisher: 'Erlangga', year: 2021, category: 'SD', stock: 6, coverImageId: 'book-cover-2' },
+  { id: 'book-3', title: 'Senja di Ujung Cakrawala', author: 'Dewi K.', publisher: 'Mizan', year: 2020, category: 'SMP', stock: 6, coverImageId: 'book-cover-3' },
+  { id: 'book-4', title: 'Sejarah Kemerdekaan Indonesia', author: 'Prof. B.S.', publisher: 'Balai Pustaka', year: 2018, category: 'SMA', stock: 6, coverImageId: 'book-cover-4' },
+  { id: 'book-5', title: 'Matematika Dasar untuk Semua', author: 'Tim Eduka', publisher: 'Penerbit ITB', year: 2023, category: 'Umum', stock: 6, coverImageId: 'book-cover-5' },
+  { id: 'book-6', title: 'Kumpulan Dongeng Nusantara', author: 'Cerita Rakyat', publisher: 'Bintang Pustaka', year: 2019, category: 'SD', stock: 6, coverImageId: 'book-cover-6' },
+  { id: 'book-7', title: 'Biografi Pahlawan Revolusi', author: 'Tim Sejarawan', publisher: 'Kompas', year: 2017, category: 'SMA', stock: 6, coverImageId: 'book-cover-7' },
   { id: 'book-8', title: 'Gema Lirih Hujan', author: 'Sastra W.', publisher: 'Bentang Pustaka', year: 2022, category: 'Umum', stock: 6, coverImageId: 'book-cover-8' },
 ];
 

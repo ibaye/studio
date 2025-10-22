@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Card,
   CardContent,
@@ -12,21 +14,46 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Book, BookCopy, Check, Users, X } from "lucide-react";
-import { books, students, loans } from "@/lib/data";
+import { books, students, loans, type Book as BookType } from "@/lib/data";
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
+interface BookAvailability extends BookType {
+  borrowed: number;
+  available: number;
+}
 
 export default function AdminDashboard() {
-  const totalBooks = books.reduce((sum, book) => sum + book.stock, 0);
+  const totalBooks = 48; // Sesuai permintaan: 8 jenis buku * 6 stok
   const totalStudents = students.length;
   const borrowedBooks = loans.filter(loan => loan.status === 'Dipinjam').length;
+  const assetImage = PlaceHolderImages.find(p => p.id === 'asset-banner-1');
 
   const pendingLoans = loans.filter(loan => loan.status === 'Menunggu Persetujuan');
 
   const getStudentName = (studentId: string) => students.find(s => s.id === studentId)?.name || 'N/A';
   const getBookTitle = (bookId: string) => books.find(b => b.id === bookId)?.title || 'N/A';
   
+  const bookAvailability: BookAvailability[] = books.map(book => {
+    const borrowedCount = loans.filter(loan => loan.bookId === book.id && loan.status === 'Dipinjam').length;
+    return {
+      ...book,
+      borrowed: borrowedCount,
+      available: book.stock - borrowedCount,
+    };
+  });
+
   return (
     <div className="space-y-8">
       <div>
@@ -35,16 +62,60 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Jumlah Total Buku</CardTitle>
-            <BookCopy className="h-5 w-5 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{totalBooks}</div>
-            <p className="text-xs text-muted-foreground">Total semua eksemplar</p>
-          </CardContent>
-        </Card>
+        <Dialog>
+          <DialogTrigger asChild>
+             <Card className="cursor-pointer hover:bg-blue-50/50 transition-colors">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Aset Buku</CardTitle>
+                <BookCopy className="h-5 w-5 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">{totalBooks}</div>
+                <p className="text-xs text-muted-foreground">Total semua eksemplar</p>
+              </CardContent>
+            </Card>
+          </DialogTrigger>
+           <DialogContent className="max-w-3xl bg-blue-50/20">
+            <DialogHeader>
+                {assetImage && (
+                    <div className="relative h-48 w-full mb-4 rounded-lg overflow-hidden">
+                        <Image
+                            src={assetImage.imageUrl}
+                            alt={assetImage.description}
+                            layout="fill"
+                            objectFit="cover"
+                            data-ai-hint={assetImage.imageHint}
+                        />
+                    </div>
+                )}
+              <DialogTitle className="font-headline text-2xl">Rincian Aset Buku</DialogTitle>
+              <DialogDescription>
+                Daftar semua buku, jumlah stok, dan ketersediaan saat ini.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="max-h-96 overflow-y-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Nama Buku</TableHead>
+                    <TableHead className="text-center">Stok</TableHead>
+                    <TableHead className="text-center">Tersedia</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {bookAvailability.map(book => (
+                    <TableRow key={book.id}>
+                      <TableCell className="font-medium">{book.title}</TableCell>
+                      <TableCell className="text-center">{book.stock}</TableCell>
+                      <TableCell className="text-center font-bold">{book.available}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </DialogContent>
+        </Dialog>
+       
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Siswa Terdaftar</CardTitle>
