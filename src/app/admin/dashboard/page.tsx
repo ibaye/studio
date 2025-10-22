@@ -25,7 +25,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Book, BookCopy, Check, Users, X } from "lucide-react";
-import { books, students, loans, type Book as BookType } from "@/lib/data";
+import { books, students, loans, type Book as BookType, type Student as StudentType } from "@/lib/data";
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -37,11 +37,13 @@ interface BookAvailability extends BookType {
 export default function AdminDashboard() {
   const totalBooks = 48; // Sesuai permintaan: 8 jenis buku * 6 stok
   const totalStudents = students.length;
-  const borrowedBooks = loans.filter(loan => loan.status === 'Dipinjam').length;
+  
+  const borrowedLoans = loans.filter(loan => loan.status === 'Dipinjam');
+  const borrowedBooksCount = borrowedLoans.length;
 
   const pendingLoans = loans.filter(loan => loan.status === 'Menunggu Persetujuan');
 
-  const getStudentName = (studentId: string) => students.find(s => s.id === studentId)?.name || 'N/A';
+  const getStudentInfo = (studentId: string): StudentType | undefined => students.find(s => s.id === studentId);
   const getBookTitle = (bookId: string) => books.find(b => b.id === bookId)?.title || 'N/A';
   
   const bookAvailability: BookAvailability[] = books.map(book => {
@@ -116,16 +118,64 @@ export default function AdminDashboard() {
             <p className="text-xs text-muted-foreground">Total siswa di semua jenjang</p>
           </CardContent>
         </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Buku Sedang Dipinjam</CardTitle>
-            <Book className="h-5 w-5 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{borrowedBooks}</div>
-            <p className="text-xs text-muted-foreground">Buku yang sedang dalam sirkulasi</p>
-          </CardContent>
-        </Card>
+        
+        <Dialog>
+          <DialogTrigger asChild>
+            <Card className="cursor-pointer hover:bg-blue-50/50 transition-colors">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Aset Buku Terpinjam</CardTitle>
+                <Book className="h-5 w-5 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">{borrowedBooksCount}</div>
+                <p className="text-xs text-muted-foreground">Buku yang sedang dalam sirkulasi</p>
+              </CardContent>
+            </Card>
+          </DialogTrigger>
+          <DialogContent className="max-w-4xl bg-blue-50">
+             <DialogHeader>
+              <DialogTitle className="font-headline text-2xl">Rincian Aset Buku Terpinjam</DialogTitle>
+              <DialogDescription>
+                Daftar semua buku yang sedang dipinjam oleh siswa.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="max-h-96 overflow-y-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Tanggal Pinjam</TableHead>
+                    <TableHead>Nama Siswa</TableHead>
+                    <TableHead>Nama Buku</TableHead>
+                    <TableHead>NIS Siswa</TableHead>
+                    <TableHead>Tanggal Kembali</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {borrowedLoans.length > 0 ? (
+                    borrowedLoans.map(loan => {
+                      const student = getStudentInfo(loan.studentId);
+                      return (
+                        <TableRow key={loan.id}>
+                          <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
+                          <TableCell className="font-medium">{student?.name || 'N/A'}</TableCell>
+                          <TableCell>{getBookTitle(loan.bookId)}</TableCell>
+                          <TableCell className="font-mono">{student?.nis || 'N/A'}</TableCell>
+                          <TableCell>{loan.returnDate ? new Date(loan.returnDate).toLocaleDateString('id-ID') : 'Belum Kembali'}</TableCell>
+                        </TableRow>
+                      );
+                    })
+                  ) : (
+                     <TableRow>
+                      <TableCell colSpan={5} className="text-center h-24">
+                        Tidak ada buku yang sedang dipinjam.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
 
       <div>
@@ -144,7 +194,7 @@ export default function AdminDashboard() {
               {pendingLoans.length > 0 ? (
                 pendingLoans.map(loan => (
                   <TableRow key={loan.id}>
-                    <TableCell className="font-medium">{getStudentName(loan.studentId)}</TableCell>
+                    <TableCell className="font-medium">{getStudentInfo(loan.studentId)?.name || 'N/A'}</TableCell>
                     <TableCell>{getBookTitle(loan.bookId)}</TableCell>
                     <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
                     <TableCell className="text-right space-x-2">
@@ -172,4 +222,3 @@ export default function AdminDashboard() {
       </div>
     </div>
   );
-}

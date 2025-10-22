@@ -34,7 +34,7 @@ export type Loan = {
 };
 
 export const admins: Admin[] = [
-  { id: 'admin-1', username: 'pustakawan', name: 'Admin Perpustakaan' },
+  { id: 'admin-1', username: 'admin123', name: 'Admin Perpustakaan' },
 ];
 
 export const students: Student[] = [
