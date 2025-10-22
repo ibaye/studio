@@ -85,7 +85,7 @@ export default function AdminDashboard() {
         <p className="text-muted-foreground">Statistik dan ringkasan aktivitas perpustakaan.</p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         <Dialog>
           <DialogTrigger asChild>
              <Card className="cursor-pointer hover:bg-blue-50/50 transition-colors">
@@ -131,17 +131,6 @@ export default function AdminDashboard() {
           </DialogContent>
         </Dialog>
        
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Siswa Terdaftar</CardTitle>
-            <Users className="h-5 w-5 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{totalStudents}</div>
-            <p className="text-xs text-muted-foreground">Total siswa di semua jenjang</p>
-          </CardContent>
-        </Card>
-        
         <Dialog>
           <DialogTrigger asChild>
             <Card className="cursor-pointer hover:bg-blue-50/50 transition-colors">
