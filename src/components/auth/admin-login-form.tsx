@@ -29,7 +29,7 @@ export function AdminLoginForm() {
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     // Mock authentication
-    if (values.username === 'user123' && values.password === '123456789') {
+    if (values.username === 'admin123' && values.password === '123456789') {
       toast({
         title: 'Login Berhasil!',
         description: 'Selamat datang kembali, Admin.',
