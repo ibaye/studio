@@ -41,7 +41,6 @@ export default function AdminDashboard() {
   const [loans, setLoans] = useState<Loan[]>(initialLoans);
 
   const totalBooks = 48; // Sesuai permintaan: 8 jenis buku * 6 stok
-  const totalStudents = students.length;
   
   const borrowedLoans = loans.filter(loan => loan.status === 'Dipinjam');
   const borrowedBooksCount = borrowedLoans.length;
