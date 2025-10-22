@@ -38,7 +38,6 @@ export default function AdminDashboard() {
   const totalBooks = 48; // Sesuai permintaan: 8 jenis buku * 6 stok
   const totalStudents = students.length;
   const borrowedBooks = loans.filter(loan => loan.status === 'Dipinjam').length;
-  const assetImage = PlaceHolderImages.find(p => p.id === 'asset-banner-1');
 
   const pendingLoans = loans.filter(loan => loan.status === 'Menunggu Persetujuan');
 
@@ -75,19 +74,8 @@ export default function AdminDashboard() {
               </CardContent>
             </Card>
           </DialogTrigger>
-           <DialogContent className="max-w-3xl bg-blue-50/20">
+           <DialogContent className="max-w-3xl bg-blue-50">
             <DialogHeader>
-                {assetImage && (
-                    <div className="relative h-48 w-full mb-4 rounded-lg overflow-hidden">
-                        <Image
-                            src={assetImage.imageUrl}
-                            alt={assetImage.description}
-                            layout="fill"
-                            objectFit="cover"
-                            data-ai-hint={assetImage.imageHint}
-                        />
-                    </div>
-                )}
               <DialogTitle className="font-headline text-2xl">Rincian Aset Buku</DialogTitle>
               <DialogDescription>
                 Daftar semua buku, jumlah stok, dan ketersediaan saat ini.
