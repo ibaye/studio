@@ -30,36 +30,22 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { CalendarIcon, PlusCircle } from "lucide-react";
 import { students as initialStudents, type Student } from "@/lib/data";
-import { Badge } from "@/components/ui/badge";
 import { useState, useMemo } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { id as indonesia } from 'date-fns/locale';
 
-const levelColors: { [key: string]: string } = {
-  SD: 'bg-yellow-200 text-yellow-800',
-  SMP: 'bg-blue-200 text-blue-800',
-  SMA: 'bg-green-200 text-green-800',
-};
-
 const formSchema = z.object({
   name: z.string().min(1, { message: 'Nama siswa tidak boleh kosong.' }),
   nis: z.string().min(1, { message: 'NIS tidak boleh kosong.' }),
   class: z.string().min(1, { message: 'Kelas tidak boleh kosong.' }),
-  level: z.enum(['SD', 'SMP', 'SMA'], { required_error: 'Pilih jenjang yang sesuai.' }),
+  birthDate: z.date({ required_error: 'Tanggal lahir tidak boleh kosong.' }),
   registrationDate: z.date({ required_error: 'Tanggal daftar tidak boleh kosong.' }),
 });
 
@@ -87,7 +73,7 @@ export default function ManageStudentsPage() {
       ...values,
     };
     
-    setStudents(currentStudents => [...currentStudents, newStudent]);
+    setStudents(currentStudents => [newStudent, ...currentStudents]);
 
     toast({
       title: 'Siswa Ditambahkan!',
@@ -140,7 +126,7 @@ export default function ManageStudentsPage() {
                     <FormItem>
                       <FormLabel>NIS (Nomor Induk Siswa)</FormLabel>
                       <FormControl>
-                        <Input placeholder="Contoh: 1005" {...field} />
+                        <Input placeholder="Contoh: 2005" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -153,30 +139,49 @@ export default function ManageStudentsPage() {
                     <FormItem>
                       <FormLabel>Kelas</FormLabel>
                       <FormControl>
-                        <Input placeholder="Contoh: 12 IPS 2" {...field} />
+                        <Input placeholder="Contoh: 8B" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                <FormField
+                 <FormField
                   control={form.control}
-                  name="level"
+                  name="birthDate"
                   render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Jenjang</FormLabel>
-                       <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Pilih jenjang pendidikan" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="SD">SD</SelectItem>
-                          <SelectItem value="SMP">SMP</SelectItem>
-                          <SelectItem value="SMA">SMA</SelectItem>
-                        </SelectContent>
-                      </Select>
+                    <FormItem className="flex flex-col">
+                      <FormLabel>Tanggal Lahir</FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant={"outline"}
+                              className={cn(
+                                "w-full pl-3 text-left font-normal",
+                                !field.value && "text-muted-foreground"
+                              )}
+                            >
+                              {field.value ? (
+                                format(field.value, "PPP", { locale: indonesia })
+                              ) : (
+                                <span>Pilih tanggal lahir</span>
+                              )}
+                              <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar
+                            mode="single"
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            disabled={(date) =>
+                              date > new Date() || date < new Date("1950-01-01")
+                            }
+                            initialFocus
+                          />
+                        </PopoverContent>
+                      </Popover>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -212,7 +217,7 @@ export default function ManageStudentsPage() {
                             selected={field.value}
                             onSelect={field.onChange}
                             disabled={(date) =>
-                              date > new Date() || date < new Date("1900-01-01")
+                              date > new Date() || date < new Date("2000-01-01")
                             }
                             initialFocus
                           />
@@ -237,7 +242,7 @@ export default function ManageStudentsPage() {
               <TableHead>Nama Siswa</TableHead>
               <TableHead>NIS</TableHead>
               <TableHead>Kelas</TableHead>
-              <TableHead>Jenjang</TableHead>
+              <TableHead>Tanggal Lahir</TableHead>
               <TableHead>Tanggal Daftar</TableHead>
             </TableRow>
           </TableHeader>
@@ -247,11 +252,7 @@ export default function ManageStudentsPage() {
                 <TableCell className="font-medium">{student.name}</TableCell>
                 <TableCell className="font-mono">{student.nis}</TableCell>
                 <TableCell>{student.class}</TableCell>
-                <TableCell>
-                  <Badge variant="outline" className={`border-0 ${levelColors[student.level]}`}>
-                    {student.level}
-                  </Badge>
-                </TableCell>
+                <TableCell>{format(student.birthDate, 'PPP', { locale: indonesia })}</TableCell>
                 <TableCell>{format(student.registrationDate, 'PPP', { locale: indonesia })}</TableCell>
               </TableRow>
             ))}

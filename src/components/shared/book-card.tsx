@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { type Book } from '@/lib/data';
@@ -13,13 +12,6 @@ interface BookCardProps {
   book: Book;
   role: 'admin' | 'student';
 }
-
-const categoryColors: { [key: string]: string } = {
-  SD: 'bg-yellow-200 text-yellow-800',
-  SMP: 'bg-blue-200 text-blue-800',
-  SMA: 'bg-green-200 text-green-800',
-  Umum: 'bg-purple-200 text-purple-800',
-};
 
 export function BookCard({ book, role }: BookCardProps) {
   const { toast } = useToast();
@@ -45,9 +37,6 @@ export function BookCard({ book, role }: BookCardProps) {
             data-ai-hint={coverImage.imageHint}
           />
         )}
-         <Badge className={`absolute top-2 right-2 border-0 ${categoryColors[book.category] || 'bg-gray-200 text-gray-800'}`}>
-          {book.category}
-        </Badge>
       </CardHeader>
       <CardContent className="p-4 flex-grow">
         <CardTitle className="text-base font-bold font-headline leading-tight h-12_ overflow-hidden_">{book.title}</CardTitle>
