@@ -1,12 +1,5 @@
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+'use client';
+
 import {
   Table,
   TableBody,
@@ -15,30 +8,57 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { books, loans, students } from "@/lib/data";
-import { Calendar, Search, Info } from "lucide-react";
-
-const statusColors: { [key: string]: string } = {
-  'Dipinjam': 'bg-accent text-accent-foreground',
-  'Dikembalikan': 'bg-secondary text-secondary-foreground',
-  'Menunggu Persetujuan': 'bg-yellow-300 text-yellow-900',
-};
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { books, loans, students, type Loan } from "@/lib/data";
+import { Search, Calendar } from "lucide-react";
+import { useState, useMemo } from "react";
+import { addDays, format } from 'date-fns';
+import { id as indonesiaLocale } from 'date-fns/locale';
 
 export default function LoanHistoryPage() {
-  const getStudentName = (studentId: string) => students.find(s => s.id === studentId)?.name || 'N/A';
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const getStudentInfo = (studentId: string) => students.find(s => s.id === studentId);
   const getBookTitle = (bookId: string) => books.find(b => b.id === bookId)?.title || 'N/A';
   
+  const getExpectedReturnDate = (borrowDate: string) => {
+    const date = new Date(borrowDate);
+    const expectedReturnDate = addDays(date, 10);
+    return format(expectedReturnDate, 'dd/MM/yyyy');
+  };
+
+  const returnedLoans = useMemo(() => {
+    const filtered = loans.filter(loan => loan.status === 'Dikembalikan');
+    
+    if (!searchTerm) return filtered;
+
+    return filtered.filter(loan => {
+      const student = getStudentInfo(loan.studentId);
+      return (
+        student?.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        student?.nis.includes(searchTerm)
+      );
+    });
+  }, [loans, searchTerm]);
+
   return (
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold font-headline">Riwayat Peminjaman</h1>
-        <p className="text-muted-foreground">Lacak semua transaksi peminjaman buku.</p>
+        <p className="text-muted-foreground">Lacak semua transaksi peminjaman buku yang telah selesai.</p>
       </div>
 
       <div className="flex items-center gap-4">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Cari nama siswa atau judul buku..." className="pl-10" />
+          <Input 
+            placeholder="Cari berdasarkan NIS atau Nama Siswa..." 
+            className="pl-10" 
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
         </div>
         <Button variant="outline" className="gap-2">
           <Calendar className="h-4 w-4" />
@@ -50,39 +70,36 @@ export default function LoanHistoryPage() {
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead>NIS</TableHead>
               <TableHead>Nama Siswa</TableHead>
               <TableHead>Judul Buku</TableHead>
-              <TableHead>Status</TableHead>
+              <TableHead>Tanggal Pinjam</TableHead>
+              <TableHead>Tanggal Selesai</TableHead>
+              <TableHead>Tanggal Kembali Seharusnya</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {loans.map(loan => (
-              <TableRow key={loan.id}>
-                <TableCell className="font-medium">{getStudentName(loan.studentId)}</TableCell>
-                <TableCell>{getBookTitle(loan.bookId)}</TableCell>
-                <TableCell>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <Badge className={`cursor-pointer border-0 ${statusColors[loan.status]}`}>
-                        <span className="mr-1.5">{loan.status}</span>
-                        <Info className="h-3 w-3" />
-                      </Badge>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto text-sm">
-                      <div className="grid gap-2">
-                        <div className="font-medium">Detail Peminjaman</div>
-                        <div>
-                          <strong>Tgl. Pinjam:</strong> {new Date(loan.borrowDate).toLocaleDateString('id-ID')}
-                        </div>
-                        <div>
-                          <strong>Tgl. Kembali:</strong> {loan.returnDate ? new Date(loan.returnDate).toLocaleDateString('id-ID') : 'Belum dikembalikan'}
-                        </div>
-                      </div>
-                    </PopoverContent>
-                  </Popover>
+            {returnedLoans.length > 0 ? (
+              returnedLoans.map(loan => {
+                const student = getStudentInfo(loan.studentId);
+                return (
+                  <TableRow key={loan.id}>
+                    <TableCell className="font-mono">{student?.nis}</TableCell>
+                    <TableCell className="font-medium">{student?.name}</TableCell>
+                    <TableCell>{getBookTitle(loan.bookId)}</TableCell>
+                    <TableCell>{format(new Date(loan.borrowDate), 'dd MMM yyyy', { locale: indonesiaLocale })}</TableCell>
+                    <TableCell>{loan.returnDate ? format(new Date(loan.returnDate), 'dd MMM yyyy', { locale: indonesiaLocale }) : '-'}</TableCell>
+                    <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
+                  </TableRow>
+                )
+              })
+            ) : (
+               <TableRow>
+                <TableCell colSpan={6} className="h-24 text-center">
+                  Tidak ada data riwayat peminjaman yang selesai.
                 </TableCell>
               </TableRow>
-            ))}
+            )}
           </TableBody>
         </Table>
       </Card>

@@ -26,7 +26,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Book, BookCopy, Check, Users, X } from "lucide-react";
 import { books, students, loans as initialLoans, type Book as BookType, type Student as StudentType, type Loan } from "@/lib/data";
-import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -75,7 +74,7 @@ export default function AdminDashboard() {
 
   const getExpectedReturnDate = (borrowDate: string) => {
     const date = new Date(borrowDate);
-    const expectedReturnDate = addDays(date, 7); // Asumsi peminjaman 7 hari
+    const expectedReturnDate = addDays(date, 10); // Aturan baru: 10 hari peminjaman
     return format(expectedReturnDate, 'dd/MM/yyyy');
   };
 
