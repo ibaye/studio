@@ -3,6 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
   Table,
   TableBody,
   TableCell,
@@ -11,7 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { books, loans, students } from "@/lib/data";
-import { Calendar, Search } from "lucide-react";
+import { Calendar, Search, Info } from "lucide-react";
 
 const statusColors: { [key: string]: string } = {
   'Dipinjam': 'bg-accent text-accent-foreground',
@@ -47,8 +52,6 @@ export default function LoanHistoryPage() {
             <TableRow>
               <TableHead>Nama Siswa</TableHead>
               <TableHead>Judul Buku</TableHead>
-              <TableHead>Tgl. Pinjam</TableHead>
-              <TableHead>Tgl. Kembali</TableHead>
               <TableHead>Status</TableHead>
             </TableRow>
           </TableHeader>
@@ -57,12 +60,26 @@ export default function LoanHistoryPage() {
               <TableRow key={loan.id}>
                 <TableCell className="font-medium">{getStudentName(loan.studentId)}</TableCell>
                 <TableCell>{getBookTitle(loan.bookId)}</TableCell>
-                <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
                 <TableCell>
-                  {loan.returnDate ? new Date(loan.returnDate).toLocaleDateString('id-ID') : '-'}
-                </TableCell>
-                <TableCell>
-                  <Badge className={`border-0 ${statusColors[loan.status]}`}>{loan.status}</Badge>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Badge className={`cursor-pointer border-0 ${statusColors[loan.status]}`}>
+                        <span className="mr-1.5">{loan.status}</span>
+                        <Info className="h-3 w-3" />
+                      </Badge>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto text-sm">
+                      <div className="grid gap-2">
+                        <div className="font-medium">Detail Peminjaman</div>
+                        <div>
+                          <strong>Tgl. Pinjam:</strong> {new Date(loan.borrowDate).toLocaleDateString('id-ID')}
+                        </div>
+                        <div>
+                          <strong>Tgl. Kembali:</strong> {loan.returnDate ? new Date(loan.returnDate).toLocaleDateString('id-ID') : 'Belum dikembalikan'}
+                        </div>
+                      </div>
+                    </PopoverContent>
+                  </Popover>
                 </TableCell>
               </TableRow>
             ))}
