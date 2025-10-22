@@ -85,14 +85,16 @@ export default function AdminDashboard() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-[50px]">No.</TableHead>
                     <TableHead>Nama Buku</TableHead>
                     <TableHead className="text-center">Stok</TableHead>
                     <TableHead className="text-center">Tersedia</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {bookAvailability.map(book => (
+                  {bookAvailability.map((book, index) => (
                     <TableRow key={book.id}>
+                      <TableCell className="text-center">{index + 1}</TableCell>
                       <TableCell className="font-medium">{book.title}</TableCell>
                       <TableCell className="text-center">{book.stock}</TableCell>
                       <TableCell className="text-center font-bold">{book.available}</TableCell>
