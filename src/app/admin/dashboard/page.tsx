@@ -25,9 +25,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Book, BookCopy, Check, Users, X } from "lucide-react";
-import { books, students, loans, type Book as BookType, type Student as StudentType } from "@/lib/data";
+import { books, students, loans as initialLoans, type Book as BookType, type Student as StudentType, type Loan } from "@/lib/data";
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
+import { addDays, format } from 'date-fns';
 
 interface BookAvailability extends BookType {
   borrowed: number;
@@ -35,6 +38,9 @@ interface BookAvailability extends BookType {
 }
 
 export default function AdminDashboard() {
+  const { toast } = useToast();
+  const [loans, setLoans] = useState<Loan[]>(initialLoans);
+
   const totalBooks = 48; // Sesuai permintaan: 8 jenis buku * 6 stok
   const totalStudents = students.length;
   
@@ -54,6 +60,24 @@ export default function AdminDashboard() {
       available: book.stock - borrowedCount,
     };
   });
+
+  const handleReturnBook = (loanId: string) => {
+    setLoans(currentLoans =>
+      currentLoans.map(loan =>
+        loan.id === loanId ? { ...loan, status: 'Dikembalikan', returnDate: new Date().toISOString() } : loan
+      )
+    );
+    toast({
+      title: "Buku Dikembalikan",
+      description: "Status peminjaman telah diperbarui.",
+    });
+  };
+
+  const getExpectedReturnDate = (borrowDate: string) => {
+    const date = new Date(borrowDate);
+    const expectedReturnDate = addDays(date, 7); // Asumsi peminjaman 7 hari
+    return format(expectedReturnDate, 'dd/MM/yyyy');
+  };
 
   return (
     <div className="space-y-8">
@@ -147,7 +171,8 @@ export default function AdminDashboard() {
                     <TableHead>Nama Siswa</TableHead>
                     <TableHead>Nama Buku</TableHead>
                     <TableHead>NIS Siswa</TableHead>
-                    <TableHead>Tanggal Kembali</TableHead>
+                    <TableHead>Tgl Kembali Seharusnya</TableHead>
+                    <TableHead className="text-right">Aksi</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -160,13 +185,18 @@ export default function AdminDashboard() {
                           <TableCell className="font-medium">{student?.name || 'N/A'}</TableCell>
                           <TableCell>{getBookTitle(loan.bookId)}</TableCell>
                           <TableCell className="font-mono">{student?.nis || 'N/A'}</TableCell>
-                          <TableCell>{loan.returnDate ? new Date(loan.returnDate).toLocaleDateString('id-ID') : 'Belum Kembali'}</TableCell>
+                          <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
+                          <TableCell className="text-right">
+                             <Button variant="secondary" size="icon" onClick={() => handleReturnBook(loan.id)} title="Tandai sebagai Selesai">
+                               <Check className="h-4 w-4"/>
+                            </Button>
+                          </TableCell>
                         </TableRow>
                       );
                     })
                   ) : (
                      <TableRow>
-                      <TableCell colSpan={5} className="text-center h-24">
+                      <TableCell colSpan={6} className="text-center h-24">
                         Tidak ada buku yang sedang dipinjam.
                       </TableCell>
                     </TableRow>
@@ -222,3 +252,4 @@ export default function AdminDashboard() {
       </div>
     </div>
   );
+}
