@@ -32,11 +32,17 @@ export default function LoanHistoryPage() {
   };
 
   const returnedLoans = useMemo(() => {
-    const filtered = loans.filter(loan => loan.status === 'Dikembalikan');
-    
-    if (!searchTerm) return filtered;
+    // Filter for returned loans first
+    const filtered = loans.filter(loan => loan.status === 'Dikembalikan' && loan.returnDate);
 
-    return filtered.filter(loan => {
+    // Sort by return date, newest first
+    const sorted = filtered.sort((a, b) => new Date(b.returnDate!).getTime() - new Date(a.returnDate!).getTime());
+    
+    // If no search term, return the sorted list
+    if (!searchTerm) return sorted;
+
+    // Otherwise, filter the sorted list by search term
+    return sorted.filter(loan => {
       const student = getStudentInfo(loan.studentId);
       return (
         student?.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -62,7 +68,7 @@ export default function LoanHistoryPage() {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <Button variant="outline" className="gap-2">
+        <Button variant="outline" className="gap-2" disabled>
           <Calendar className="h-4 w-4" />
           <span>Filter Tanggal</span>
         </Button>
