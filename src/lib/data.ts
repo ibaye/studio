@@ -30,7 +30,7 @@ export type Loan = {
   bookId: string;
   borrowDate: string;
   returnDate: string | null;
-  status: 'Dipinjam' | 'Dikembalikan' | 'Menunggu Persetujuan';
+  status: 'Dipinjam' | 'Dikembalikan' | 'Menunggu Persetujuan' | 'Ditolak';
 };
 
 export const admins: Admin[] = [
@@ -59,5 +59,5 @@ export const loans: Loan[] = [
   { id: 'loan-1', studentId: 'student-2', bookId: 'book-2', borrowDate: '2024-05-01', returnDate: '2024-05-08', status: 'Dikembalikan' },
   { id: 'loan-2', studentId: 'student-1', bookId: 'book-3', borrowDate: '2024-05-10', returnDate: null, status: 'Dipinjam' },
   { id: 'loan-3', studentId: 'student-3', bookId: 'book-4', borrowDate: '2024-05-12', returnDate: null, status: 'Dipinjam' },
-  { id: 'loan-4', studentId: 'student-2', bookId: 'book-6', borrowDate: '2024-05-15', returnDate: null, status: 'Menunggu Persetujuan' },
+  // Menghapus data 'Menunggu Persetujuan' agar dimulai dari state yang bersih
 ];

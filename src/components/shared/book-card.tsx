@@ -7,6 +7,7 @@ import { type Book } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Pencil, Trash, BookUp } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useLibrary } from '@/context/library-context';
 
 interface BookCardProps {
   book: Book;
@@ -15,9 +16,12 @@ interface BookCardProps {
 
 export function BookCard({ book, role }: BookCardProps) {
   const { toast } = useToast();
+  const { requestLoan } = useLibrary();
   const coverImage = PlaceHolderImages.find(p => p.id === book.coverImageId) || PlaceHolderImages.find(p => p.id === 'book-cover-default');
 
   const handleBorrow = () => {
+    // Mocking studentId as the first student
+    requestLoan(book.id, 'student-1');
     toast({
       title: 'Permintaan Terkirim',
       description: 'Peminjaman sedang menunggu persetujuan admin.',
@@ -50,7 +54,7 @@ export function BookCard({ book, role }: BookCardProps) {
             <Button variant="destructive" size="sm" className="w-full"><Trash className="mr-1 h-4 w-4"/> Hapus</Button>
           </div>
         ) : (
-          <Button className="w-full" onClick={handleBorrow} disabled={book.stock === 0}>
+          <Button className="w-full" onClick={handleBorrow} disabled={book.stock <= 0}>
             <BookUp className="mr-2 h-4 w-4"/>
             {book.stock > 0 ? 'Pinjam Buku' : 'Stok Habis'}
           </Button>

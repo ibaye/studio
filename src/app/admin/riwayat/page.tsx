@@ -11,14 +11,16 @@ import {
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { books, loans, students, type Loan } from "@/lib/data";
+import { books, students } from "@/lib/data";
 import { Search, Calendar } from "lucide-react";
 import { useState, useMemo } from "react";
 import { addDays, format } from 'date-fns';
 import { id as indonesiaLocale } from 'date-fns/locale';
+import { useLibrary } from "@/context/library-context";
 
 export default function LoanHistoryPage() {
   const [searchTerm, setSearchTerm] = useState('');
+  const { loans } = useLibrary();
 
   const getStudentInfo = (studentId: string) => students.find(s => s.id === studentId);
   const getBookTitle = (bookId: string) => books.find(b => b.id === bookId)?.title || 'N/A';

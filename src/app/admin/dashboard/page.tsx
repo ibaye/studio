@@ -25,11 +25,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Book, BookCopy, Check, Users, X } from "lucide-react";
-import { books, students, loans as initialLoans, type Book as BookType, type Student as StudentType, type Loan } from "@/lib/data";
+import { books, students, type Book as BookType, type Student as StudentType } from "@/lib/data";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { addDays, format } from 'date-fns';
+import { useLibrary } from '@/context/library-context';
 
 interface BookAvailability extends BookType {
   borrowed: number;
@@ -38,9 +38,9 @@ interface BookAvailability extends BookType {
 
 export default function AdminDashboard() {
   const { toast } = useToast();
-  const [loans, setLoans] = useState<Loan[]>(initialLoans);
+  const { loans, approveLoan, rejectLoan, returnLoan } = useLibrary();
 
-  const totalBooks = 48; // Sesuai permintaan: 8 jenis buku * 6 stok
+  const totalBooks = books.reduce((sum, book) => sum + book.stock, 0);
   
   const borrowedLoans = loans.filter(loan => loan.status === 'Dipinjam');
   const borrowedBooksCount = borrowedLoans.length;
@@ -60,14 +60,27 @@ export default function AdminDashboard() {
   });
 
   const handleReturnBook = (loanId: string) => {
-    setLoans(currentLoans =>
-      currentLoans.map(loan =>
-        loan.id === loanId ? { ...loan, status: 'Dikembalikan', returnDate: new Date().toISOString() } : loan
-      )
-    );
+    returnLoan(loanId);
     toast({
       title: "Buku Dikembalikan",
       description: "Status peminjaman telah diperbarui.",
+    });
+  };
+  
+  const handleApproveLoan = (loanId: string) => {
+    approveLoan(loanId);
+    toast({
+      title: "Peminjaman Disetujui",
+      description: "Buku telah dipinjamkan kepada siswa.",
+    });
+  };
+
+  const handleRejectLoan = (loanId: string) => {
+    rejectLoan(loanId);
+    toast({
+      variant: 'destructive',
+      title: "Peminjaman Ditolak",
+      description: "Permintaan peminjaman telah dibatalkan.",
     });
   };
 
@@ -215,11 +228,11 @@ export default function AdminDashboard() {
                     <TableCell>{getBookTitle(loan.bookId)}</TableCell>
                     <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
                     <TableCell className="text-right space-x-2">
-                       <Button variant="secondary" size="sm">
+                       <Button variant="secondary" size="sm" onClick={() => handleApproveLoan(loan.id)}>
                          <Check className="mr-1 h-4 w-4"/>
                          Setujui
                       </Button>
-                      <Button variant="destructive" size="sm">
+                      <Button variant="destructive" size="sm" onClick={() => handleRejectLoan(loan.id)}>
                          <X className="mr-1 h-4 w-4"/>
                          Tolak
                       </Button>

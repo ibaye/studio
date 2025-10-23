@@ -1,3 +1,5 @@
+'use client';
+
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import {
@@ -8,17 +10,22 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { books, loans, students } from "@/lib/data";
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { books, students } from "@/lib/data";
+import { useLibrary } from "@/context/library-context";
+import { format } from 'date-fns';
 
 const statusColors: { [key: string]: string } = {
-  'Dipinjam': 'bg-accent text-accent-foreground',
-  'Dikembalikan': 'bg-secondary text-secondary-foreground',
-  'Menunggu Persetujuan': 'bg-yellow-300 text-yellow-900',
+  'Dipinjam': 'bg-blue-200 text-blue-800',
+  'Dikembalikan': 'bg-green-200 text-green-800',
+  'Menunggu Persetujuan': 'bg-yellow-200 text-yellow-800',
+  'Ditolak': 'bg-red-200 text-red-800',
 };
 
 export default function StudentHistoryPage() {
   // Mocking as the first student
   const currentStudentId = students[0].id;
+  const { loans } = useLibrary();
   const myLoans = loans.filter(loan => loan.studentId === currentStudentId);
 
   const getBookTitle = (bookId: string) => books.find(b => b.id === bookId)?.title || 'N/A';
@@ -35,8 +42,6 @@ export default function StudentHistoryPage() {
           <TableHeader>
             <TableRow>
               <TableHead>Judul Buku</TableHead>
-              <TableHead>Tgl. Pinjam</TableHead>
-              <TableHead>Tgl. Kembali</TableHead>
               <TableHead>Status</TableHead>
             </TableRow>
           </TableHeader>
@@ -45,12 +50,18 @@ export default function StudentHistoryPage() {
               myLoans.map(loan => (
                 <TableRow key={loan.id}>
                   <TableCell className="font-medium">{getBookTitle(loan.bookId)}</TableCell>
-                  <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
                   <TableCell>
-                    {loan.returnDate ? new Date(loan.returnDate).toLocaleDateString('id-ID') : '-'}
-                  </TableCell>
-                  <TableCell>
-                    <Badge className={`border-0 ${statusColors[loan.status]}`}>{loan.status}</Badge>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Badge className={`cursor-pointer border-0 ${statusColors[loan.status]}`}>{loan.status}</Badge>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto">
+                        <div className="space-y-2 text-sm">
+                          <p><span className="font-semibold">Tgl. Pinjam:</span> {format(new Date(loan.borrowDate), 'dd MMM yyyy')}</p>
+                          {loan.returnDate && <p><span className="font-semibold">Tgl. Kembali:</span> {format(new Date(loan.returnDate), 'dd MMM yyyy')}</p>}
+                        </div>
+                      </PopoverContent>
+                    </Popover>
                   </TableCell>
                 </TableRow>
               ))
