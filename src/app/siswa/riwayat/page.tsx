@@ -1,7 +1,7 @@
 'use client';
 
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -27,10 +27,14 @@ export default function StudentActivityPage() {
   const currentStudentId = students[0].id;
   const { loans } = useLibrary();
 
-  // Filter loans for the current student and sort by the most recent borrow date
-  const myLoans = loans
-    .filter(loan => loan.studentId === currentStudentId)
+  // Separate loans into active (ongoing) and completed (history)
+  const activeLoans = loans
+    .filter(loan => loan.studentId === currentStudentId && loan.status !== 'Dikembalikan' && loan.status !== 'Ditolak')
     .sort((a, b) => new Date(b.borrowDate).getTime() - new Date(a.borrowDate).getTime());
+
+  const completedLoans = loans
+    .filter(loan => loan.studentId === currentStudentId && loan.status === 'Dikembalikan')
+    .sort((a, b) => new Date(b.returnDate!).getTime() - new Date(a.returnDate!).getTime());
 
   const getBookTitle = (bookId: string) => books.find(b => b.id === bookId)?.title || 'N/A';
 
@@ -51,43 +55,82 @@ export default function StudentActivityPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold font-headline">Aktivitas</h1>
-        <p className="text-muted-foreground">Daftar buku yang pernah dan sedang kamu pinjam.</p>
+        <h1 className="text-3xl font-bold font-headline">Aktivitas Saya</h1>
+        <p className="text-muted-foreground">Lacak buku yang sedang kamu pinjam dan lihat riwayat peminjamanmu.</p>
       </div>
 
       <Card>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Judul Buku</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Tanggal Pinjam</TableHead>
-              <TableHead>Tgl Kembali Seharusnya</TableHead>
-              <TableHead>Tanggal Selesai</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {myLoans.length > 0 ? (
-              myLoans.map(loan => (
-                <TableRow key={loan.id}>
-                  <TableCell className="font-medium">{getBookTitle(loan.bookId)}</TableCell>
-                  <TableCell>
-                    <Badge className={`border-0 ${statusColors[loan.status]}`}>{loan.status}</Badge>
-                  </TableCell>
-                  <TableCell>{formatDate(loan.borrowDate)}</TableCell>
-                  <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
-                  <TableCell>{formatDate(loan.returnDate)}</TableCell>
-                </TableRow>
-              ))
-            ) : (
+        <CardHeader>
+          <CardTitle>Peminjaman Aktif</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
               <TableRow>
-                <TableCell colSpan={5} className="text-center h-24">
-                  Kamu belum pernah meminjam buku.
-                </TableCell>
+                <TableHead>Judul Buku</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Tanggal Pinjam</TableHead>
+                <TableHead>Tgl Kembali Seharusnya</TableHead>
               </TableRow>
-            )}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {activeLoans.length > 0 ? (
+                activeLoans.map(loan => (
+                  <TableRow key={loan.id}>
+                    <TableCell className="font-medium">{getBookTitle(loan.bookId)}</TableCell>
+                    <TableCell>
+                      <Badge className={`border-0 ${statusColors[loan.status]}`}>{loan.status}</Badge>
+                    </TableCell>
+                    <TableCell>{formatDate(loan.borrowDate)}</TableCell>
+                    <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={4} className="text-center h-24">
+                    Tidak ada peminjaman yang sedang aktif.
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Riwayat Pinjaman</CardTitle>
+        </CardHeader>
+        <CardContent>
+           <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Judul Buku</TableHead>
+                <TableHead>Tanggal Pinjam</TableHead>
+                <TableHead>Tanggal Selesai</TableHead>
+                <TableHead>Tgl Kembali Seharusnya</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {completedLoans.length > 0 ? (
+                completedLoans.map(loan => (
+                  <TableRow key={loan.id}>
+                    <TableCell className="font-medium">{getBookTitle(loan.bookId)}</TableCell>
+                    <TableCell>{formatDate(loan.borrowDate)}</TableCell>
+                    <TableCell>{formatDate(loan.returnDate)}</TableCell>
+                    <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={4} className="text-center h-24">
+                    Kamu belum pernah mengembalikan buku.
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </CardContent>
       </Card>
     </div>
   );
