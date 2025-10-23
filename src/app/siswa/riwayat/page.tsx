@@ -10,10 +10,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { books, students } from "@/lib/data";
 import { useLibrary } from "@/context/library-context";
-import { format } from 'date-fns';
+import { addDays, format, isValid } from 'date-fns';
+import { id as indonesiaLocale } from 'date-fns/locale';
 
 const statusColors: { [key: string]: string } = {
   'Dipinjam': 'bg-blue-200 text-blue-800',
@@ -22,18 +22,36 @@ const statusColors: { [key: string]: string } = {
   'Ditolak': 'bg-red-200 text-red-800',
 };
 
-export default function StudentHistoryPage() {
+export default function StudentActivityPage() {
   // Mocking as the first student
   const currentStudentId = students[0].id;
   const { loans } = useLibrary();
-  const myLoans = loans.filter(loan => loan.studentId === currentStudentId);
+
+  // Filter loans for the current student and sort by the most recent borrow date
+  const myLoans = loans
+    .filter(loan => loan.studentId === currentStudentId)
+    .sort((a, b) => new Date(b.borrowDate).getTime() - new Date(a.borrowDate).getTime());
 
   const getBookTitle = (bookId: string) => books.find(b => b.id === bookId)?.title || 'N/A';
+
+  const getExpectedReturnDate = (borrowDate: string) => {
+    const date = new Date(borrowDate);
+    if (!isValid(date)) return '-';
+    const expectedReturnDate = addDays(date, 10);
+    return format(expectedReturnDate, 'dd MMM yyyy', { locale: indonesiaLocale });
+  };
   
+  const formatDate = (dateString: string | null) => {
+    if (!dateString) return '-';
+    const date = new Date(dateString);
+    if (!isValid(date)) return '-';
+    return format(date, 'dd MMM yyyy', { locale: indonesiaLocale });
+  }
+
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold font-headline">Riwayat Peminjaman Saya</h1>
+        <h1 className="text-3xl font-bold font-headline">Aktivitas</h1>
         <p className="text-muted-foreground">Daftar buku yang pernah dan sedang kamu pinjam.</p>
       </div>
 
@@ -43,6 +61,9 @@ export default function StudentHistoryPage() {
             <TableRow>
               <TableHead>Judul Buku</TableHead>
               <TableHead>Status</TableHead>
+              <TableHead>Tanggal Pinjam</TableHead>
+              <TableHead>Tgl Kembali Seharusnya</TableHead>
+              <TableHead>Tanggal Selesai</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -51,23 +72,16 @@ export default function StudentHistoryPage() {
                 <TableRow key={loan.id}>
                   <TableCell className="font-medium">{getBookTitle(loan.bookId)}</TableCell>
                   <TableCell>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <Badge className={`cursor-pointer border-0 ${statusColors[loan.status]}`}>{loan.status}</Badge>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto">
-                        <div className="space-y-2 text-sm">
-                          <p><span className="font-semibold">Tgl. Pinjam:</span> {format(new Date(loan.borrowDate), 'dd MMM yyyy')}</p>
-                          {loan.returnDate && <p><span className="font-semibold">Tgl. Kembali:</span> {format(new Date(loan.returnDate), 'dd MMM yyyy')}</p>}
-                        </div>
-                      </PopoverContent>
-                    </Popover>
+                    <Badge className={`border-0 ${statusColors[loan.status]}`}>{loan.status}</Badge>
                   </TableCell>
+                  <TableCell>{formatDate(loan.borrowDate)}</TableCell>
+                  <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
+                  <TableCell>{formatDate(loan.returnDate)}</TableCell>
                 </TableRow>
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={4} className="text-center h-24">
+                <TableCell colSpan={5} className="text-center h-24">
                   Kamu belum pernah meminjam buku.
                 </TableCell>
               </TableRow>
