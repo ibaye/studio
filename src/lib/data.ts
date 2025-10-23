@@ -38,8 +38,8 @@ export const admins: Admin[] = [
 ];
 
 export const students: Student[] = [
-  { id: 'student-1', nis: '2001', name: 'Budi Hartono', class: '8A', bio: 'Suka membaca buku fantasi dan sains.', birthDate: new Date('2011-03-12'), registrationDate: new Date('2023-01-10') },
-  { id: 'student-2', nis: '2002', name: 'Citra Lestari', class: '8B', bio: 'Tertarik dengan sejarah dan biografi.', birthDate: new Date('2011-08-22'), registrationDate: new Date('2023-02-15') },
+  { id: 'student-1', nis: '2002', name: 'Citra Lestari', class: '8B', bio: 'Tertarik dengan sejarah dan biografi.', birthDate: new Date('2011-08-22'), registrationDate: new Date('2023-02-15') },
+  { id: 'student-2', nis: '2001', name: 'Budi Hartono', class: '8A', bio: 'Suka membaca buku fantasi dan sains.', birthDate: new Date('2011-03-12'), registrationDate: new Date('2023-01-10') },
   { id: 'student-3', nis: '2003', name: 'Dian Saputra', class: '9A', bio: 'Hobi bermain basket dan membaca komik.', birthDate: new Date('2010-05-01'), registrationDate: new Date('2023-03-20') },
   { id: 'student-4', nis: '2004', name: 'Eka Wijaya', class: '7C', bio: 'Calon penulis novel di masa depan.', birthDate: new Date('2012-01-15'), registrationDate: new Date('2023-04-25') },
 ];
@@ -56,8 +56,8 @@ export const books: Book[] = [
 ];
 
 export const loans: Loan[] = [
-  { id: 'loan-1', studentId: 'student-1', bookId: 'book-2', borrowDate: '2024-05-01', returnDate: '2024-05-08', status: 'Dikembalikan' },
-  { id: 'loan-2', studentId: 'student-2', bookId: 'book-3', borrowDate: '2024-05-10', returnDate: null, status: 'Dipinjam' },
+  { id: 'loan-1', studentId: 'student-2', bookId: 'book-2', borrowDate: '2024-05-01', returnDate: '2024-05-08', status: 'Dikembalikan' },
+  { id: 'loan-2', studentId: 'student-1', bookId: 'book-3', borrowDate: '2024-05-10', returnDate: null, status: 'Dipinjam' },
   { id: 'loan-3', studentId: 'student-3', bookId: 'book-4', borrowDate: '2024-05-12', returnDate: null, status: 'Dipinjam' },
-  { id: 'loan-4', studentId: 'student-1', bookId: 'book-6', borrowDate: '2024-05-15', returnDate: null, status: 'Menunggu Persetujuan' },
+  { id: 'loan-4', studentId: 'student-2', bookId: 'book-6', borrowDate: '2024-05-15', returnDate: null, status: 'Menunggu Persetujuan' },
 ];

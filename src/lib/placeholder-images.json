@@ -65,6 +65,12 @@
       "description": "Sampul buku generik.",
       "imageUrl": "https://images.unsplash.com/photo-1621351183012-e2f9972dd9bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxib29rJTIwY292ZXJ8ZW58MHx8fHwxNzYwOTI5Njc1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "book cover"
+    },
+    {
+      "id": "student-profile-citra",
+      "description": "Foto profil Citra Lestari.",
+      "imageUrl": "https://storage.googleapis.com/stabl-media/6f1a8e63-36c2-48a5-a337-67c0f166a982.png",
+      "imageHint": "woman portrait"
     }
   ]
 }

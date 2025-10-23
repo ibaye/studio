@@ -12,19 +12,21 @@ import {
 import { LogOut, User } from 'lucide-react';
 import Link from 'next/link';
 import { admins, students } from '@/lib/data';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export function UserNav({ userType }: { userType: 'admin' | 'student' }) {
   // Mock user data
   const user = userType === 'admin' ? admins[0] : students[0];
   const name = user.name;
   const initial = name.charAt(0).toUpperCase();
+  const profileImage = PlaceHolderImages.find(p => p.id === 'student-profile-citra');
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-10 w-10 rounded-full">
           <Avatar className="h-10 w-10">
-            <AvatarImage src={`https://avatar.vercel.sh/${name}.png`} alt={name} />
+            <AvatarImage src={userType === 'student' ? profileImage?.imageUrl : `https://avatar.vercel.sh/${name}.png`} alt={name} />
             <AvatarFallback>{initial}</AvatarFallback>
           </Avatar>
         </Button>

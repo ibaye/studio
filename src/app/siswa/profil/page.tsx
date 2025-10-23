@@ -1,11 +1,14 @@
 import { students } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function StudentProfilePage() {
   // Mocking the logged-in student as the first student
   const student = students[0];
   const initial = student.name.charAt(0).toUpperCase();
+  const profileImage = PlaceHolderImages.find(p => p.id === 'student-profile-citra');
+
 
   return (
     <div className="space-y-8">
@@ -17,7 +20,7 @@ export default function StudentProfilePage() {
       <Card className="max-w-md mx-auto">
         <CardHeader className="items-center text-center">
           <Avatar className="h-24 w-24 mb-4">
-            <AvatarImage src={`https://avatar.vercel.sh/${student.name}.png`} alt={student.name} />
+            <AvatarImage src={profileImage?.imageUrl} alt={student.name} />
             <AvatarFallback className="text-4xl">{initial}</AvatarFallback>
           </Avatar>
           <CardTitle className="text-2xl">{student.name}</CardTitle>
