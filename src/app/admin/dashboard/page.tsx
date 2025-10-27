@@ -22,9 +22,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Book, BookCopy, Check, Users, X } from "lucide-react";
+import { Book, BookCopy, Check, Users, X, ArrowUpRight, BookOpenCheck, Hourglass } from "lucide-react";
 import { books, students, type Book as BookType, type Student as StudentType } from "@/lib/data";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useToast } from "@/hooks/use-toast";
@@ -143,34 +144,79 @@ export default function AdminDashboard() {
           </DialogContent>
         </Dialog>
        
-        <Dialog>
-          <DialogTrigger asChild>
-            <Card className="cursor-pointer hover:bg-blue-50/50 transition-colors">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Aset Buku Terpinjam</CardTitle>
-                <Book className="h-5 w-5 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{borrowedBooksCount}</div>
-                <p className="text-xs text-muted-foreground">Buku yang sedang dalam sirkulasi</p>
-              </CardContent>
-            </Card>
-          </DialogTrigger>
-          <DialogContent className="max-w-4xl bg-blue-50">
-             <DialogHeader>
-              <DialogTitle className="font-headline text-2xl">Rincian Aset Buku Terpinjam</DialogTitle>
-              <DialogDescription>
-                Daftar semua buku yang sedang dipinjam oleh siswa.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="max-h-96 overflow-y-auto">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Aset Buku Terpinjam</CardTitle>
+            <Book className="h-5 w-5 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{borrowedBooksCount}</div>
+            <p className="text-xs text-muted-foreground">Buku yang sedang dalam sirkulasi</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <Tabs defaultValue="requests">
+          <CardHeader>
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="requests">
+                <Hourglass className="mr-2"/>
+                Permintaan ({pendingLoans.length})
+              </TabsTrigger>
+              <TabsTrigger value="borrowed">
+                <BookOpenCheck className="mr-2"/>
+                Buku Terpinjam ({borrowedLoans.length})
+              </TabsTrigger>
+            </TabsList>
+          </CardHeader>
+          <CardContent>
+            <TabsContent value="requests" className="m-0">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Nama Siswa</TableHead>
+                    <TableHead>Judul Buku</TableHead>
+                    <TableHead>Tanggal Pinjam</TableHead>
+                    <TableHead className="text-right">Aksi</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {pendingLoans.length > 0 ? (
+                    pendingLoans.map(loan => (
+                      <TableRow key={loan.id}>
+                        <TableCell className="font-medium">{getStudentInfo(loan.studentId)?.name || 'N/A'}</TableCell>
+                        <TableCell>{getBookTitle(loan.bookId)}</TableCell>
+                        <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
+                        <TableCell className="text-right space-x-2">
+                          <Button variant="secondary" size="sm" onClick={() => handleApproveLoan(loan.id)}>
+                            <Check className="mr-1 h-4 w-4"/>
+                            Setujui
+                          </Button>
+                          <Button variant="destructive" size="sm" onClick={() => handleRejectLoan(loan.id)}>
+                            <X className="mr-1 h-4 w-4"/>
+                            Tolak
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={4} className="text-center h-24">
+                        Tidak ada permintaan peminjaman saat ini.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </TabsContent>
+            <TabsContent value="borrowed" className="m-0">
               <Table>
                 <TableHeader>
                   <TableRow>
                     <TableHead>Tanggal Pinjam</TableHead>
                     <TableHead>Nama Siswa</TableHead>
                     <TableHead>Nama Buku</TableHead>
-                    <TableHead>NIS Siswa</TableHead>
                     <TableHead>Tgl Kembali Seharusnya</TableHead>
                     <TableHead className="text-right">Aksi</TableHead>
                   </TableRow>
@@ -184,11 +230,11 @@ export default function AdminDashboard() {
                           <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
                           <TableCell className="font-medium">{student?.name || 'N/A'}</TableCell>
                           <TableCell>{getBookTitle(loan.bookId)}</TableCell>
-                          <TableCell className="font-mono">{student?.nis || 'N/A'}</TableCell>
                           <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
                           <TableCell className="text-right">
-                             <Button variant="secondary" size="icon" onClick={() => handleReturnBook(loan.id)} title="Tandai sebagai Selesai">
-                               <Check className="h-4 w-4"/>
+                             <Button variant="secondary" size="sm" onClick={() => handleReturnBook(loan.id)}>
+                               <Check className="mr-1 h-4 w-4"/>
+                               Selesai
                             </Button>
                           </TableCell>
                         </TableRow>
@@ -196,60 +242,17 @@ export default function AdminDashboard() {
                     })
                   ) : (
                      <TableRow>
-                      <TableCell colSpan={6} className="text-center h-24">
+                      <TableCell colSpan={5} className="text-center h-24">
                         Tidak ada buku yang sedang dipinjam.
                       </TableCell>
                     </TableRow>
                   )}
                 </TableBody>
               </Table>
-            </div>
-          </DialogContent>
-        </Dialog>
-      </div>
-
-      <div>
-        <h2 className="text-2xl font-bold font-headline mb-4">Permintaan Peminjaman</h2>
-        <Card>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Nama Siswa</TableHead>
-                <TableHead>Judul Buku</TableHead>
-                <TableHead>Tanggal Pinjam</TableHead>
-                <TableHead className="text-right">Aksi</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {pendingLoans.length > 0 ? (
-                pendingLoans.map(loan => (
-                  <TableRow key={loan.id}>
-                    <TableCell className="font-medium">{getStudentInfo(loan.studentId)?.name || 'N/A'}</TableCell>
-                    <TableCell>{getBookTitle(loan.bookId)}</TableCell>
-                    <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
-                    <TableCell className="text-right space-x-2">
-                       <Button variant="secondary" size="sm" onClick={() => handleApproveLoan(loan.id)}>
-                         <Check className="mr-1 h-4 w-4"/>
-                         Setujui
-                      </Button>
-                      <Button variant="destructive" size="sm" onClick={() => handleRejectLoan(loan.id)}>
-                         <X className="mr-1 h-4 w-4"/>
-                         Tolak
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={4} className="text-center h-24">
-                    Tidak ada permintaan peminjaman saat ini.
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </Card>
-      </div>
+            </TabsContent>
+          </CardContent>
+        </Tabs>
+      </Card>
     </div>
   );
 }
