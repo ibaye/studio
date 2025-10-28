@@ -97,9 +97,12 @@ export default function AdminDashboard() {
     const diff = differenceInDays(returnDate, today);
 
     if (diff < 0) {
-      return `Terlambat ${Math.abs(diff)} hari`;
+      return { text: `Terlambat ${Math.abs(diff)} hari`, color: 'bg-red-500 text-white animate-pulse', diff };
     }
-    return `H-${diff}`;
+    if (diff <= 3) {
+      return { text: `H-${diff}`, color: 'bg-orange-400 text-white', diff };
+    }
+    return { text: `H-${diff}`, color: 'bg-green-500 text-white', diff };
   };
 
   return (
@@ -228,21 +231,21 @@ export default function AdminDashboard() {
                       borrowedLoans.map(loan => {
                         const student = getStudentInfo(loan.studentId);
                         const expectedReturnDate = getExpectedReturnDate(loan.borrowDate);
+                        const countdown = getReturnCountdown(expectedReturnDate);
                         return (
                           <TableRow key={loan.id}>
                             <TableCell className="font-medium">{student?.name || 'N/A'}</TableCell>
                             <TableCell className="font-mono">{student?.nis || 'N/A'}</TableCell>
                             <TableCell>{getBookTitle(loan.bookId)}</TableCell>
                             <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
-                            <TableCell>
-                              <Tooltip>
+                            <TableCell className="flex items-center gap-2">
+                               <span>{format(expectedReturnDate, 'dd/MM/yyyy')}</span>
+                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <span className="cursor-pointer underline decoration-dashed">
-                                    {format(expectedReturnDate, 'dd/MM/yyyy')}
-                                  </span>
+                                  <Badge className={`border-0 ${countdown.color}`}>{countdown.diff < 0 ? `Terlambat ${Math.abs(countdown.diff)}` : `H-${countdown.diff}`}</Badge>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  <p>{getReturnCountdown(expectedReturnDate)}</p>
+                                  <p>{countdown.text}</p>
                                 </TooltipContent>
                               </Tooltip>
                             </TableCell>
