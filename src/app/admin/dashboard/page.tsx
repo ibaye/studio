@@ -26,12 +26,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Book, BookCopy, Check, Users, X, ArrowUpRight, BookOpenCheck, Hourglass } from "lucide-react";
+import { BookCopy, Check, BookOpenCheck, Hourglass, X } from "lucide-react";
 import { books, students, type Book as BookType, type Student as StudentType } from "@/lib/data";
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useToast } from "@/hooks/use-toast";
 import { addDays, format, differenceInDays, startOfToday } from 'date-fns';
 import { useLibrary } from '@/context/library-context';
+import { StudentDetailDialog } from '@/components/admin/student-detail-dialog';
+
 
 interface BookAvailability extends BookType {
   borrowed: number;
@@ -237,9 +238,16 @@ export default function AdminDashboard() {
                         const student = getStudentInfo(loan.studentId);
                         const expectedReturnDate = getExpectedReturnDate(loan.borrowDate);
                         const countdown = getReturnCountdown(expectedReturnDate);
+                        
+                        if (!student) return null;
+
                         return (
                           <TableRow key={loan.id}>
-                            <TableCell className="font-medium">{student?.name || 'N/A'}</TableCell>
+                            <TableCell>
+                               <StudentDetailDialog student={student}>
+                                <span className="font-medium cursor-pointer hover:underline">{student.name}</span>
+                              </StudentDetailDialog>
+                            </TableCell>
                             <TableCell className="font-mono">{student?.nis || 'N/A'}</TableCell>
                             <TableCell>{getBookTitle(loan.bookId)}</TableCell>
                             <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>

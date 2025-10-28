@@ -13,6 +13,7 @@ export type Student = {
   nis: string;
   name: string;
   whatsapp: string;
+  gender: 'Laki-laki' | 'Perempuan';
   bio: string;
   birthDate: Date;
   registrationDate: Date;
@@ -38,10 +39,10 @@ export const admins: Admin[] = [
 ];
 
 export const students: Student[] = [
-  { id: 'student-1', nis: '2002', name: 'Citra Lestari', whatsapp: '081234567890', bio: 'Tertarik dengan sejarah dan biografi.', birthDate: new Date('2011-08-22'), registrationDate: new Date('2023-02-15') },
-  { id: 'student-2', nis: '2001', name: 'Budi Hartono', whatsapp: '081234567891', bio: 'Suka membaca buku fantasi dan sains.', birthDate: new Date('2011-03-12'), registrationDate: new Date('2023-01-10') },
-  { id: 'student-3', nis: '2003', name: 'Dian Saputra', whatsapp: '081234567892', bio: 'Hobi bermain basket dan membaca komik.', birthDate: new Date('2010-05-01'), registrationDate: new Date('2023-03-20') },
-  { id: 'student-4', nis: '2004', name: 'Eka Wijaya', whatsapp: '081234567893', bio: 'Calon penulis novel di masa depan.', birthDate: new Date('2012-01-15'), registrationDate: new Date('2023-04-25') },
+  { id: 'student-1', nis: '2002', name: 'Citra Lestari', whatsapp: '081234567890', gender: 'Perempuan', bio: 'Tertarik dengan sejarah dan biografi.', birthDate: new Date('2011-08-22'), registrationDate: new Date('2023-02-15') },
+  { id: 'student-2', nis: '2001', name: 'Budi Hartono', whatsapp: '081234567891', gender: 'Laki-laki', bio: 'Suka membaca buku fantasi dan sains.', birthDate: new Date('2011-03-12'), registrationDate: new Date('2023-01-10') },
+  { id: 'student-3', nis: '2003', name: 'Dian Saputra', whatsapp: '081234567892', gender: 'Laki-laki', bio: 'Hobi bermain basket dan membaca komik.', birthDate: new Date('2010-05-01'), registrationDate: new Date('2023-03-20') },
+  { id: 'student-4', nis: '2004', name: 'Eka Wijaya', whatsapp: '081234567893', gender: 'Perempuan', bio: 'Calon penulis novel di masa depan.', birthDate: new Date('2012-01-15'), registrationDate: new Date('2023-04-25') },
 ];
 
 export const books: Book[] = [
@@ -59,5 +60,4 @@ export const loans: Loan[] = [
   { id: 'loan-1', studentId: 'student-2', bookId: 'book-2', borrowDate: '2024-05-01', returnDate: '2024-05-08', status: 'Dikembalikan' },
   { id: 'loan-2', studentId: 'student-1', bookId: 'book-3', borrowDate: '2024-05-10', returnDate: null, status: 'Dipinjam' },
   { id: 'loan-3', studentId: 'student-3', bookId: 'book-4', borrowDate: '2024-05-12', returnDate: null, status: 'Dipinjam' },
-  // Menghapus data 'Menunggu Persetujuan' agar dimulai dari state yang bersih
 ];
