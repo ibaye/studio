@@ -244,7 +244,7 @@ export default function AdminDashboard() {
                         return (
                           <TableRow key={loan.id}>
                             <TableCell>
-                               <StudentDetailDialog student={student}>
+                              <StudentDetailDialog student={student}>
                                 <span className="font-medium cursor-pointer hover:underline">{student.name}</span>
                               </StudentDetailDialog>
                             </TableCell>
