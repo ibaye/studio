@@ -23,13 +23,14 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Book, BookCopy, Check, Users, X, ArrowUpRight, BookOpenCheck, Hourglass } from "lucide-react";
 import { books, students, type Book as BookType, type Student as StudentType } from "@/lib/data";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useToast } from "@/hooks/use-toast";
-import { addDays, format } from 'date-fns';
+import { addDays, format, differenceInDays, startOfToday } from 'date-fns';
 import { useLibrary } from '@/context/library-context';
 
 interface BookAvailability extends BookType {
@@ -87,8 +88,18 @@ export default function AdminDashboard() {
 
   const getExpectedReturnDate = (borrowDate: string) => {
     const date = new Date(borrowDate);
-    const expectedReturnDate = addDays(date, 10); // Aturan baru: 10 hari peminjaman
-    return format(expectedReturnDate, 'dd/MM/yyyy');
+    const expectedReturnDate = addDays(date, 10);
+    return expectedReturnDate;
+  };
+  
+  const getReturnCountdown = (returnDate: Date) => {
+    const today = startOfToday();
+    const diff = differenceInDays(returnDate, today);
+
+    if (diff < 0) {
+      return `Terlambat ${Math.abs(diff)} hari`;
+    }
+    return `H-${diff}`;
   };
 
   return (
@@ -200,46 +211,60 @@ export default function AdminDashboard() {
               </Table>
             </TabsContent>
             <TabsContent value="borrowed" className="m-0">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Nama Siswa</TableHead>
-                    <TableHead>NIS</TableHead>
-                    <TableHead>Nama Buku</TableHead>
-                    <TableHead>Tanggal Pinjam</TableHead>
-                    <TableHead>Tanggal Kembali</TableHead>
-                    <TableHead className="text-right">Aksi</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {borrowedLoans.length > 0 ? (
-                    borrowedLoans.map(loan => {
-                      const student = getStudentInfo(loan.studentId);
-                      return (
-                        <TableRow key={loan.id}>
-                          <TableCell className="font-medium">{student?.name || 'N/A'}</TableCell>
-                          <TableCell className="font-mono">{student?.nis || 'N/A'}</TableCell>
-                          <TableCell>{getBookTitle(loan.bookId)}</TableCell>
-                          <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
-                          <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
-                          <TableCell className="text-right">
-                             <Button variant="secondary" size="sm" onClick={() => handleReturnBook(loan.id)}>
-                               <Check className="mr-1 h-4 w-4"/>
-                               Selesai
-                            </Button>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })
-                  ) : (
-                     <TableRow>
-                      <TableCell colSpan={6} className="text-center h-24">
-                        Tidak ada buku yang sedang dipinjam.
-                      </TableCell>
+              <TooltipProvider>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Nama Siswa</TableHead>
+                      <TableHead>NIS</TableHead>
+                      <TableHead>Nama Buku</TableHead>
+                      <TableHead>Tanggal Pinjam</TableHead>
+                      <TableHead>Tanggal Kembali</TableHead>
+                      <TableHead className="text-right">Aksi</TableHead>
                     </TableRow>
-                  )}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {borrowedLoans.length > 0 ? (
+                      borrowedLoans.map(loan => {
+                        const student = getStudentInfo(loan.studentId);
+                        const expectedReturnDate = getExpectedReturnDate(loan.borrowDate);
+                        return (
+                          <TableRow key={loan.id}>
+                            <TableCell className="font-medium">{student?.name || 'N/A'}</TableCell>
+                            <TableCell className="font-mono">{student?.nis || 'N/A'}</TableCell>
+                            <TableCell>{getBookTitle(loan.bookId)}</TableCell>
+                            <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
+                            <TableCell>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <span className="cursor-pointer underline decoration-dashed">
+                                    {format(expectedReturnDate, 'dd/MM/yyyy')}
+                                  </span>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <p>{getReturnCountdown(expectedReturnDate)}</p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TableCell>
+                            <TableCell className="text-right">
+                              <Button variant="secondary" size="sm" onClick={() => handleReturnBook(loan.id)}>
+                                <Check className="mr-1 h-4 w-4"/>
+                                Selesai
+                              </Button>
+                            </TableCell>
+                          </TableRow>
+                        );
+                      })
+                    ) : (
+                      <TableRow>
+                        <TableCell colSpan={6} className="text-center h-24">
+                          Tidak ada buku yang sedang dipinjam.
+                        </TableCell>
+                      </TableRow>
+                    )}
+                  </TableBody>
+                </Table>
+              </TooltipProvider>
             </TabsContent>
           </CardContent>
         </Tabs>
