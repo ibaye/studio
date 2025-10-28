@@ -180,7 +180,7 @@ export default function AdminDashboard() {
                   <TableRow>
                     <TableHead>Nama Siswa</TableHead>
                     <TableHead>NIS</TableHead>
-                    <TableHead>Judul Buku</TableHead>
+                    <TableHead>Nama Buku</TableHead>
                     <TableHead>Tanggal Pinjam</TableHead>
                     <TableHead className="text-right">Aksi</TableHead>
                   </TableRow>
