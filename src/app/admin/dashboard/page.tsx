@@ -27,7 +27,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BookCopy, Check, BookOpenCheck, Hourglass, X } from "lucide-react";
-import { students, type Book as BookType, type Student as StudentType } from "@/lib/data";
+import { students, type Student as StudentType, type Book as BookType } from "@/lib/data";
 import { useToast } from "@/hooks/use-toast";
 import { addDays, format, differenceInDays, startOfToday } from 'date-fns';
 import { useLibrary } from '@/context/library-context';
