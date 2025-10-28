@@ -97,12 +97,12 @@ export default function AdminDashboard() {
     const diff = differenceInDays(returnDate, today);
 
     if (diff < 0) {
-      return { text: `Terlambat ${Math.abs(diff)} hari`, color: 'bg-red-500 text-white animate-pulse', diff };
+      return { text: `Terlambat ${Math.abs(diff)} hari`, color: 'text-red-500 animate-pulse font-semibold', diff };
     }
     if (diff <= 3) {
-      return { text: `H-${diff}`, color: 'bg-orange-400 text-white', diff };
+      return { text: `Sisa ${diff} hari`, color: 'text-orange-500 font-semibold', diff };
     }
-    return { text: `H-${diff}`, color: 'bg-green-500 text-white', diff };
+    return { text: `Sisa ${diff} hari`, color: 'text-green-600', diff };
   };
 
   return (
@@ -238,11 +238,12 @@ export default function AdminDashboard() {
                             <TableCell className="font-mono">{student?.nis || 'N/A'}</TableCell>
                             <TableCell>{getBookTitle(loan.bookId)}</TableCell>
                             <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
-                            <TableCell className="flex items-center gap-2">
-                               <span>{format(expectedReturnDate, 'dd/MM/yyyy')}</span>
-                               <Tooltip>
-                                <TooltipTrigger asChild>
-                                  <Badge className={`border-0 ${countdown.color}`}>{countdown.diff < 0 ? `Terlambat ${Math.abs(countdown.diff)}` : `H-${countdown.diff}`}</Badge>
+                            <TableCell>
+                              <Tooltip>
+                                <TooltipTrigger>
+                                  <span className={countdown.color}>
+                                    {format(expectedReturnDate, 'dd/MM/yyyy')}
+                                  </span>
                                 </TooltipTrigger>
                                 <TooltipContent>
                                   <p>{countdown.text}</p>
