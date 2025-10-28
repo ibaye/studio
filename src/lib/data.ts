@@ -12,7 +12,7 @@ export type Student = {
   id: string;
   nis: string;
   name: string;
-  class: string;
+  whatsapp: string;
   bio: string;
   birthDate: Date;
   registrationDate: Date;
@@ -38,10 +38,10 @@ export const admins: Admin[] = [
 ];
 
 export const students: Student[] = [
-  { id: 'student-1', nis: '2002', name: 'Citra Lestari', class: '8B', bio: 'Tertarik dengan sejarah dan biografi.', birthDate: new Date('2011-08-22'), registrationDate: new Date('2023-02-15') },
-  { id: 'student-2', nis: '2001', name: 'Budi Hartono', class: '8A', bio: 'Suka membaca buku fantasi dan sains.', birthDate: new Date('2011-03-12'), registrationDate: new Date('2023-01-10') },
-  { id: 'student-3', nis: '2003', name: 'Dian Saputra', class: '9A', bio: 'Hobi bermain basket dan membaca komik.', birthDate: new Date('2010-05-01'), registrationDate: new Date('2023-03-20') },
-  { id: 'student-4', nis: '2004', name: 'Eka Wijaya', class: '7C', bio: 'Calon penulis novel di masa depan.', birthDate: new Date('2012-01-15'), registrationDate: new Date('2023-04-25') },
+  { id: 'student-1', nis: '2002', name: 'Citra Lestari', whatsapp: '081234567890', bio: 'Tertarik dengan sejarah dan biografi.', birthDate: new Date('2011-08-22'), registrationDate: new Date('2023-02-15') },
+  { id: 'student-2', nis: '2001', name: 'Budi Hartono', whatsapp: '081234567891', bio: 'Suka membaca buku fantasi dan sains.', birthDate: new Date('2011-03-12'), registrationDate: new Date('2023-01-10') },
+  { id: 'student-3', nis: '2003', name: 'Dian Saputra', whatsapp: '081234567892', bio: 'Hobi bermain basket dan membaca komik.', birthDate: new Date('2010-05-01'), registrationDate: new Date('2023-03-20') },
+  { id: 'student-4', nis: '2004', name: 'Eka Wijaya', whatsapp: '081234567893', bio: 'Calon penulis novel di masa depan.', birthDate: new Date('2012-01-15'), registrationDate: new Date('2023-04-25') },
 ];
 
 export const books: Book[] = [

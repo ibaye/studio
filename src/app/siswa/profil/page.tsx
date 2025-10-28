@@ -32,8 +32,8 @@ export default function StudentProfilePage() {
             <p className="font-mono text-lg">{student.nis}</p>
           </div>
           <div className="space-y-1">
-            <p className="text-sm font-medium text-muted-foreground">Kelas</p>
-            <p className="text-lg">{student.class}</p>
+            <p className="text-sm font-medium text-muted-foreground">Nomor WhatsApp</p>
+            <p className="text-lg">{student.whatsapp}</p>
           </div>
           <div className="space-y-1">
             <p className="text-sm font-medium text-muted-foreground">Bio</p>

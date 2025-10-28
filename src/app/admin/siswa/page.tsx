@@ -44,7 +44,7 @@ import { id as indonesia } from 'date-fns/locale';
 const formSchema = z.object({
   name: z.string().min(1, { message: 'Nama siswa tidak boleh kosong.' }),
   nis: z.string().min(1, { message: 'NIS tidak boleh kosong.' }),
-  class: z.string().min(1, { message: 'Kelas tidak boleh kosong.' }),
+  whatsapp: z.string().min(10, { message: 'Nomor WhatsApp tidak valid.' }),
   birthDate: z.date({ required_error: 'Tanggal lahir tidak boleh kosong.' }),
   registrationDate: z.date({ required_error: 'Tanggal daftar tidak boleh kosong.' }),
 });
@@ -63,13 +63,14 @@ export default function ManageStudentsPage() {
     defaultValues: {
       nis: '',
       name: '',
-      class: '',
+      whatsapp: '',
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     const newStudent: Student = {
       id: `student-${Date.now()}`, // Generate a unique ID
+      bio: "Siswa baru di perpustakaan BukuKita.", // Default bio
       ...values,
     };
     
@@ -134,12 +135,12 @@ export default function ManageStudentsPage() {
                 />
                  <FormField
                   control={form.control}
-                  name="class"
+                  name="whatsapp"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Kelas</FormLabel>
+                      <FormLabel>Nomor WhatsApp</FormLabel>
                       <FormControl>
-                        <Input placeholder="Contoh: 8B" {...field} />
+                        <Input placeholder="Contoh: 081234567890" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -241,7 +242,7 @@ export default function ManageStudentsPage() {
             <TableRow>
               <TableHead>Nama Siswa</TableHead>
               <TableHead>NIS</TableHead>
-              <TableHead>Kelas</TableHead>
+              <TableHead>Nomor WhatsApp</TableHead>
               <TableHead>Tanggal Lahir</TableHead>
               <TableHead>Tanggal Daftar</TableHead>
             </TableRow>
@@ -251,7 +252,7 @@ export default function ManageStudentsPage() {
               <TableRow key={student.id}>
                 <TableCell className="font-medium">{student.name}</TableCell>
                 <TableCell className="font-mono">{student.nis}</TableCell>
-                <TableCell>{student.class}</TableCell>
+                <TableCell>{student.whatsapp}</TableCell>
                 <TableCell>{format(student.birthDate, 'PPP', { locale: indonesia })}</TableCell>
                 <TableCell>{format(student.registrationDate, 'PPP', { locale: indonesia })}</TableCell>
               </TableRow>
