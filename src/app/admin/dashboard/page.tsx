@@ -179,6 +179,7 @@ export default function AdminDashboard() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Nama Siswa</TableHead>
+                    <TableHead>NIS</TableHead>
                     <TableHead>Judul Buku</TableHead>
                     <TableHead>Tanggal Pinjam</TableHead>
                     <TableHead className="text-right">Aksi</TableHead>
@@ -186,26 +187,30 @@ export default function AdminDashboard() {
                 </TableHeader>
                 <TableBody>
                   {pendingLoans.length > 0 ? (
-                    pendingLoans.map(loan => (
-                      <TableRow key={loan.id}>
-                        <TableCell className="font-medium">{getStudentInfo(loan.studentId)?.name || 'N/A'}</TableCell>
-                        <TableCell>{getBookTitle(loan.bookId)}</TableCell>
-                        <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
-                        <TableCell className="text-right space-x-2">
-                          <Button variant="secondary" size="sm" onClick={() => handleApproveLoan(loan.id)}>
-                            <Check className="mr-1 h-4 w-4"/>
-                            Setujui
-                          </Button>
-                          <Button variant="destructive" size="sm" onClick={() => handleRejectLoan(loan.id)}>
-                            <X className="mr-1 h-4 w-4"/>
-                            Tolak
-                          </Button>
-                        </TableCell>
-                      </TableRow>
-                    ))
+                    pendingLoans.map(loan => {
+                      const student = getStudentInfo(loan.studentId);
+                      return (
+                        <TableRow key={loan.id}>
+                          <TableCell className="font-medium">{student?.name || 'N/A'}</TableCell>
+                          <TableCell className="font-mono">{student?.nis || 'N/A'}</TableCell>
+                          <TableCell>{getBookTitle(loan.bookId)}</TableCell>
+                          <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
+                          <TableCell className="text-right space-x-2">
+                            <Button variant="secondary" size="sm" onClick={() => handleApproveLoan(loan.id)}>
+                              <Check className="mr-1 h-4 w-4"/>
+                              Setujui
+                            </Button>
+                            <Button variant="destructive" size="sm" onClick={() => handleRejectLoan(loan.id)}>
+                              <X className="mr-1 h-4 w-4"/>
+                              Tolak
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      )
+                    })
                   ) : (
                     <TableRow>
-                      <TableCell colSpan={4} className="text-center h-24">
+                      <TableCell colSpan={5} className="text-center h-24">
                         Tidak ada permintaan peminjaman saat ini.
                       </TableCell>
                     </TableRow>
