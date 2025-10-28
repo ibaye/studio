@@ -10,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { books, students } from "@/lib/data";
 import { useLibrary } from "@/context/library-context";
 import { addDays, format, isValid } from 'date-fns';
@@ -60,77 +61,78 @@ export default function StudentActivityPage() {
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle>Peminjaman Aktif</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Judul Buku</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Tanggal Pinjam</TableHead>
-                <TableHead>Tgl Kembali Seharusnya</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {activeLoans.length > 0 ? (
-                activeLoans.map(loan => (
-                  <TableRow key={loan.id}>
-                    <TableCell className="font-medium">{getBookTitle(loan.bookId)}</TableCell>
-                    <TableCell>
-                      <Badge className={`border-0 ${statusColors[loan.status]}`}>{loan.status}</Badge>
-                    </TableCell>
-                    <TableCell>{formatDate(loan.borrowDate)}</TableCell>
-                    <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
+        <Tabs defaultValue="active">
+           <CardHeader>
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="active">Peminjaman Aktif</TabsTrigger>
+              <TabsTrigger value="history">Riwayat Pinjaman</TabsTrigger>
+            </TabsList>
+          </CardHeader>
+          <CardContent>
+            <TabsContent value="active" className="m-0">
+               <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Judul Buku</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Tanggal Pinjam</TableHead>
+                    <TableHead>Tanggal Kembali Seharusnya</TableHead>
                   </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={4} className="text-center h-24">
-                    Tidak ada peminjaman yang sedang aktif.
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Riwayat Pinjaman</CardTitle>
-        </CardHeader>
-        <CardContent>
-           <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Judul Buku</TableHead>
-                <TableHead>Tanggal Pinjam</TableHead>
-                <TableHead>Tanggal Selesai</TableHead>
-                <TableHead>Tgl Kembali Seharusnya</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {completedLoans.length > 0 ? (
-                completedLoans.map(loan => (
-                  <TableRow key={loan.id}>
-                    <TableCell className="font-medium">{getBookTitle(loan.bookId)}</TableCell>
-                    <TableCell>{formatDate(loan.borrowDate)}</TableCell>
-                    <TableCell>{formatDate(loan.returnDate)}</TableCell>
-                    <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
+                </TableHeader>
+                <TableBody>
+                  {activeLoans.length > 0 ? (
+                    activeLoans.map(loan => (
+                      <TableRow key={loan.id}>
+                        <TableCell className="font-medium">{getBookTitle(loan.bookId)}</TableCell>
+                        <TableCell>
+                          <Badge className={`border-0 ${statusColors[loan.status]}`}>{loan.status}</Badge>
+                        </TableCell>
+                        <TableCell>{formatDate(loan.borrowDate)}</TableCell>
+                        <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={4} className="text-center h-24">
+                        Tidak ada peminjaman yang sedang aktif.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </TabsContent>
+            <TabsContent value="history" className="m-0">
+               <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Judul Buku</TableHead>
+                    <TableHead>Tanggal Pinjam</TableHead>
+                    <TableHead>Tanggal Selesai</TableHead>
+                    <TableHead>Tanggal Kembali Seharusnya</TableHead>
                   </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={4} className="text-center h-24">
-                    Kamu belum pernah mengembalikan buku.
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </CardContent>
+                </TableHeader>
+                <TableBody>
+                  {completedLoans.length > 0 ? (
+                    completedLoans.map(loan => (
+                      <TableRow key={loan.id}>
+                        <TableCell className="font-medium">{getBookTitle(loan.bookId)}</TableCell>
+                        <TableCell>{formatDate(loan.borrowDate)}</TableCell>
+                        <TableCell>{formatDate(loan.returnDate)}</TableCell>
+                        <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={4} className="text-center h-24">
+                        Kamu belum pernah mengembalikan buku.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </TabsContent>
+          </CardContent>
+        </Tabs>
       </Card>
     </div>
   );
