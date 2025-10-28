@@ -13,7 +13,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { books, students } from "@/lib/data";
 import { useLibrary } from "@/context/library-context";
-import { addDays, format, isValid } from 'date-fns';
+import { addDays, format, isValid, differenceInDays, startOfToday } from 'date-fns';
 import { id as indonesiaLocale } from 'date-fns/locale';
 
 const statusColors: { [key: string]: string } = {
@@ -21,6 +21,7 @@ const statusColors: { [key: string]: string } = {
   'Dikembalikan': 'bg-green-200 text-green-800',
   'Menunggu Persetujuan': 'bg-yellow-200 text-yellow-800',
   'Ditolak': 'bg-red-200 text-red-800',
+  'Segera Jatuh Tempo': 'bg-red-200 text-red-800 animate-pulse'
 };
 
 export default function StudentActivityPage() {
@@ -41,9 +42,13 @@ export default function StudentActivityPage() {
 
   const getExpectedReturnDate = (borrowDate: string) => {
     const date = new Date(borrowDate);
-    if (!isValid(date)) return '-';
+    if (!isValid(date)) return { formattedDate: '-', diff: null };
     const expectedReturnDate = addDays(date, 10);
-    return format(expectedReturnDate, 'dd MMM yyyy', { locale: indonesiaLocale });
+    const diff = differenceInDays(expectedReturnDate, startOfToday());
+    return {
+      formattedDate: format(expectedReturnDate, 'dd MMM yyyy', { locale: indonesiaLocale }),
+      diff: diff
+    };
   };
   
   const formatDate = (dateString: string | null) => {
@@ -52,6 +57,22 @@ export default function StudentActivityPage() {
     if (!isValid(date)) return '-';
     return format(date, 'dd MMM yyyy', { locale: indonesiaLocale });
   }
+  
+  const getStatusInfo = (loan: typeof loans[0]) => {
+    if (loan.status === 'Menunggu Persetujuan') {
+      return { text: 'Menunggu Persetujuan', color: statusColors['Menunggu Persetujuan'] };
+    }
+    
+    if (loan.status === 'Dipinjam') {
+      const { diff } = getExpectedReturnDate(loan.borrowDate);
+      if (diff !== null && diff <= 1) {
+        return { text: 'Dipinjam', color: statusColors['Segera Jatuh Tempo'] };
+      }
+      return { text: 'Dipinjam', color: statusColors['Dipinjam'] };
+    }
+    
+    return { text: loan.status, color: statusColors[loan.status] || 'bg-gray-200 text-gray-800' };
+  };
 
   return (
     <div className="space-y-8">
@@ -81,16 +102,23 @@ export default function StudentActivityPage() {
                 </TableHeader>
                 <TableBody>
                   {activeLoans.length > 0 ? (
-                    activeLoans.map(loan => (
-                      <TableRow key={loan.id}>
-                        <TableCell className="font-medium">{getBookTitle(loan.bookId)}</TableCell>
-                        <TableCell>
-                          <Badge className={`border-0 ${statusColors[loan.status]}`}>{loan.status}</Badge>
-                        </TableCell>
-                        <TableCell>{formatDate(loan.borrowDate)}</TableCell>
-                        <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
-                      </TableRow>
-                    ))
+                    activeLoans.map(loan => {
+                      const statusInfo = getStatusInfo(loan);
+                      const { formattedDate } = getExpectedReturnDate(loan.borrowDate);
+
+                      return (
+                        <TableRow key={loan.id}>
+                          <TableCell className="font-medium">{getBookTitle(loan.bookId)}</TableCell>
+                          <TableCell>
+                            <Badge className={`border-0 ${statusInfo.color}`}>{statusInfo.text}</Badge>
+                          </TableCell>
+                          <TableCell>{formatDate(loan.borrowDate)}</TableCell>
+                          <TableCell>
+                            {loan.status === 'Menunggu Persetujuan' ? '-' : formattedDate}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })
                   ) : (
                     <TableRow>
                       <TableCell colSpan={4} className="text-center h-24">
@@ -113,14 +141,17 @@ export default function StudentActivityPage() {
                 </TableHeader>
                 <TableBody>
                   {completedLoans.length > 0 ? (
-                    completedLoans.map(loan => (
-                      <TableRow key={loan.id}>
-                        <TableCell className="font-medium">{getBookTitle(loan.bookId)}</TableCell>
-                        <TableCell>{formatDate(loan.borrowDate)}</TableCell>
-                        <TableCell>{formatDate(loan.returnDate)}</TableCell>
-                        <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
-                      </TableRow>
-                    ))
+                    completedLoans.map(loan => {
+                      const { formattedDate } = getExpectedReturnDate(loan.borrowDate);
+                      return (
+                        <TableRow key={loan.id}>
+                          <TableCell className="font-medium">{getBookTitle(loan.bookId)}</TableCell>
+                          <TableCell>{formatDate(loan.borrowDate)}</TableCell>
+                          <TableCell>{formatDate(loan.returnDate)}</TableCell>
+                          <TableCell>{formattedDate}</TableCell>
+                        </TableRow>
+                      );
+                    })
                   ) : (
                     <TableRow>
                       <TableCell colSpan={4} className="text-center h-24">
