@@ -27,7 +27,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BookCopy, Check, BookOpenCheck, Hourglass, X } from "lucide-react";
-import { books, students, type Book as BookType, type Student as StudentType } from "@/lib/data";
+import { students, type Book as BookType, type Student as StudentType } from "@/lib/data";
 import { useToast } from "@/hooks/use-toast";
 import { addDays, format, differenceInDays, startOfToday } from 'date-fns';
 import { useLibrary } from '@/context/library-context';
@@ -41,7 +41,7 @@ interface BookAvailability extends BookType {
 
 export default function AdminDashboard() {
   const { toast } = useToast();
-  const { loans, approveLoan, rejectLoan, returnLoan } = useLibrary();
+  const { books, loans, approveLoan, rejectLoan, returnLoan } = useLibrary();
 
   const totalBooks = books.reduce((sum, book) => sum + book.stock, 0);
   
