@@ -203,10 +203,11 @@ export default function AdminDashboard() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Tanggal Pinjam</TableHead>
                     <TableHead>Nama Siswa</TableHead>
+                    <TableHead>NIS</TableHead>
                     <TableHead>Nama Buku</TableHead>
-                    <TableHead>Tgl Kembali Seharusnya</TableHead>
+                    <TableHead>Tanggal Pinjam</TableHead>
+                    <TableHead>Tanggal Kembali</TableHead>
                     <TableHead className="text-right">Aksi</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -216,9 +217,10 @@ export default function AdminDashboard() {
                       const student = getStudentInfo(loan.studentId);
                       return (
                         <TableRow key={loan.id}>
-                          <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
                           <TableCell className="font-medium">{student?.name || 'N/A'}</TableCell>
+                          <TableCell className="font-mono">{student?.nis || 'N/A'}</TableCell>
                           <TableCell>{getBookTitle(loan.bookId)}</TableCell>
+                          <TableCell>{new Date(loan.borrowDate).toLocaleDateString('id-ID')}</TableCell>
                           <TableCell>{getExpectedReturnDate(loan.borrowDate)}</TableCell>
                           <TableCell className="text-right">
                              <Button variant="secondary" size="sm" onClick={() => handleReturnBook(loan.id)}>
@@ -231,7 +233,7 @@ export default function AdminDashboard() {
                     })
                   ) : (
                      <TableRow>
-                      <TableCell colSpan={5} className="text-center h-24">
+                      <TableCell colSpan={6} className="text-center h-24">
                         Tidak ada buku yang sedang dipinjam.
                       </TableCell>
                     </TableRow>
