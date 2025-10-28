@@ -1,3 +1,5 @@
+'use client';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -9,12 +11,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { LogOut, User } from 'lucide-react';
+import { LogOut, User, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { admins, students } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export function UserNav({ userType }: { userType: 'admin' | 'student' }) {
+  const router = useRouter();
   // Mock user data
   const user = userType === 'admin' ? admins[0] : students[0];
   const name = user.name;
@@ -47,6 +51,10 @@ export function UserNav({ userType }: { userType: 'admin' | 'student' }) {
               <User className="mr-2 h-4 w-4" />
               <span>Profil</span>
             </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => router.back()} className="cursor-pointer">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            <span>Kembali</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
