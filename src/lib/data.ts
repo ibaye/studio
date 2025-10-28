@@ -6,6 +6,8 @@ export type Book = {
   year: number;
   stock: number;
   coverImageId: string;
+  pages: number;
+  synopsis: string;
 };
 
 export type Student = {
@@ -46,14 +48,14 @@ export const students: Student[] = [
 ];
 
 export const books: Book[] = [
-  { id: 'book-1', title: 'Petualangan di Negeri Awan', author: 'Andi F.', publisher: 'Gramedia', year: 2022, stock: 6, coverImageId: 'book-cover-1' },
-  { id: 'book-2', title: 'Mengenal Tata Surya', author: 'Dr. Rina', publisher: 'Erlangga', year: 2021, stock: 6, coverImageId: 'book-cover-2' },
-  { id: 'book-3', title: 'Senja di Ujung Cakrawala', author: 'Dewi K.', publisher: 'Mizan', year: 2020, stock: 6, coverImageId: 'book-cover-3' },
-  { id: 'book-4', title: 'Sejarah Kemerdekaan Indonesia', author: 'Prof. B.S.', publisher: 'Balai Pustaka', year: 2018, stock: 6, coverImageId: 'book-cover-4' },
-  { id: 'book-5', title: 'Matematika Dasar untuk Semua', author: 'Tim Eduka', publisher: 'Penerbit ITB', year: 2023, stock: 6, coverImageId: 'book-cover-5' },
-  { id: 'book-6', title: 'Kumpulan Dongeng Nusantara', author: 'Cerita Rakyat', publisher: 'Bintang Pustaka', year: 2019, stock: 6, coverImageId: 'book-cover-6' },
-  { id: 'book-7', title: 'Biografi Pahlawan Revolusi', author: 'Tim Sejarawan', publisher: 'Kompas', year: 2017, stock: 6, coverImageId: 'book-cover-7' },
-  { id: 'book-8', title: 'Gema Lirih Hujan', author: 'Sastra W.', publisher: 'Bentang Pustaka', year: 2022, stock: 6, coverImageId: 'book-cover-8' },
+  { id: 'book-1', title: 'Petualangan di Negeri Awan', author: 'Andi F.', publisher: 'Gramedia', year: 2022, stock: 6, coverImageId: 'book-cover-1', pages: 345, synopsis: 'Sebuah kisah epik tentang persahabatan dan keberanian di dunia yang penuh keajaiban. Ikuti perjalanan para pahlawan muda dalam mengungkap misteri Negeri Awan.' },
+  { id: 'book-2', title: 'Mengenal Tata Surya', author: 'Dr. Rina', publisher: 'Erlangga', year: 2021, stock: 6, coverImageId: 'book-cover-2', pages: 345, synopsis: 'Jelajahi keajaiban luar angkasa, dari Matahari hingga planet-planet terjauh. Buku ini menyajikan fakta-fakta menakjubkan tentang tata surya dengan ilustrasi yang menarik.' },
+  { id: 'book-3', title: 'Senja di Ujung Cakrawala', author: 'Dewi K.', publisher: 'Mizan', year: 2020, stock: 6, coverImageId: 'book-cover-3', pages: 345, synopsis: 'Novel remaja yang mengharukan tentang pencarian jati diri, cinta pertama, dan arti sebuah kehilangan. Sebuah cerita yang akan membekas di hati pembaca.' },
+  { id: 'book-4', title: 'Sejarah Kemerdekaan Indonesia', author: 'Prof. B.S.', publisher: 'Balai Pustaka', year: 2018, stock: 6, coverImageId: 'book-cover-4', pages: 345, synopsis: 'Rangkuman lengkap perjuangan bangsa Indonesia dalam meraih kemerdekaan. Dilengkapi dengan foto-foto bersejarah dan narasi yang kuat dari para ahli.' },
+  { id: 'book-5', title: 'Matematika Dasar untuk Semua', author: 'Tim Eduka', publisher: 'Penerbit ITB', year: 2023, stock: 6, coverImageId: 'book-cover-5', pages: 345, synopsis: 'Membuat matematika menjadi mudah dan menyenangkan. Buku ini mengupas konsep-konsep dasar dengan metode pembelajaran yang inovatif dan mudah dipahami.' },
+  { id: 'book-6', title: 'Kumpulan Dongeng Nusantara', author: 'Cerita Rakyat', publisher: 'Bintang Pustaka', year: 2019, stock: 6, coverImageId: 'book-cover-6', pages: 345, synopsis: 'Koleksi cerita-cerita klasik dari berbagai daerah di Indonesia. Setiap dongeng mengandung pesan moral dan kearifan lokal yang tak lekang oleh waktu.' },
+  { id: 'book-7', title: 'Biografi Pahlawan Revolusi', author: 'Tim Sejarawan', publisher: 'Kompas', year: 2017, stock: 6, coverImageId: 'book-cover-7', pages: 345, synopsis: 'Mengenal lebih dekat sosok-sosok pahlawan yang gugur dalam peristiwa G30S/PKI. Buku ini mengungkap sisi humanis dan perjuangan mereka bagi bangsa.' },
+  { id: 'book-8', title: 'Gema Lirih Hujan', author: 'Sastra W.', publisher: 'Bentang Pustaka', year: 2022, stock: 6, coverImageId: 'book-cover-8', pages: 345, synopsis: 'Kumpulan puisi tentang alam, kehidupan, dan renungan. Setiap baitnya mengajak pembaca untuk meresapi keindahan dalam kesederhanaan di sekitar kita.' },
 ];
 
 export const loans: Loan[] = [

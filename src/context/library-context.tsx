@@ -1,22 +1,26 @@
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { loans as initialLoans, type Loan } from '@/lib/data';
+import { loans as initialLoans, books as initialBooks, type Loan, type Book } from '@/lib/data';
 
 type LoanStatus = 'Dipinjam' | 'Dikembalikan' | 'Menunggu Persetujuan' | 'Ditolak';
 
 interface LibraryContextType {
   loans: Loan[];
+  books: Book[];
   requestLoan: (bookId: string, studentId: string) => void;
   approveLoan: (loanId: string) => void;
   rejectLoan: (loanId: string) => void;
   returnLoan: (loanId: string) => void;
+  updateBook: (updatedBook: Book) => void;
+  addBook: (newBook: Book) => void;
 }
 
 const LibraryContext = createContext<LibraryContextType | undefined>(undefined);
 
 export const LibraryProvider = ({ children }: { children: ReactNode }) => {
   const [loans, setLoans] = useState<Loan[]>(initialLoans);
+  const [books, setBooks] = useState<Book[]>(initialBooks);
 
   const requestLoan = (bookId: string, studentId: string) => {
     const newLoan: Loan = {
@@ -58,8 +62,18 @@ export const LibraryProvider = ({ children }: { children: ReactNode }) => {
     updateLoanStatus(loanId, 'Dikembalikan', new Date().toISOString());
   };
 
+  const updateBook = (updatedBook: Book) => {
+    setBooks(prevBooks => 
+      prevBooks.map(book => book.id === updatedBook.id ? updatedBook : book)
+    );
+  };
+  
+  const addBook = (newBook: Book) => {
+    setBooks(prevBooks => [newBook, ...prevBooks]);
+  };
+
   return (
-    <LibraryContext.Provider value={{ loans, requestLoan, approveLoan, rejectLoan, returnLoan }}>
+    <LibraryContext.Provider value={{ loans, books, requestLoan, approveLoan, rejectLoan, returnLoan, updateBook, addBook }}>
       {children}
     </LibraryContext.Provider>
   );

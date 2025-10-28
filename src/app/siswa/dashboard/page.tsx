@@ -1,6 +1,5 @@
 'use client';
 
-import { books as allBooks } from "@/lib/data";
 import { BookCard } from "@/components/shared/book-card";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
@@ -8,11 +7,11 @@ import { useLibrary } from "@/context/library-context";
 import { useState, useMemo } from "react";
 
 export default function StudentDashboard() {
-  const { loans } = useLibrary();
+  const { books, loans } = useLibrary();
   const [searchTerm, setSearchTerm] = useState('');
 
   const availableBooks = useMemo(() => {
-    return allBooks.map(book => {
+    return books.map(book => {
       const borrowedCount = loans.filter(loan => loan.bookId === book.id && loan.status === 'Dipinjam').length;
       const stock = book.stock - borrowedCount;
       return { ...book, stock };
@@ -20,7 +19,7 @@ export default function StudentDashboard() {
       book.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
       book.author.toLowerCase().includes(searchTerm.toLowerCase())
     );
-  }, [loans, searchTerm]);
+  }, [books, loans, searchTerm]);
 
 
   return (
