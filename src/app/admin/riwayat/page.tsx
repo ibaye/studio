@@ -39,14 +39,15 @@ export default function LoanHistoryPage() {
     const sorted = filtered.sort((a, b) => new Date(b.returnDate!).getTime() - new Date(a.returnDate!).getTime());
     
     // If no search term, return the sorted list
-    if (!searchTerm) return sorted;
+    if (!searchTerm.trim()) return sorted;
 
     // Otherwise, filter the sorted list by search term
     return sorted.filter(loan => {
       const student = getStudentInfo(loan.studentId);
+      const searchTermLower = searchTerm.toLowerCase();
       return (
-        student?.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        student?.nis.includes(searchTerm)
+        student?.name.toLowerCase().includes(searchTermLower) ||
+        student?.nis.includes(searchTermLower)
       );
     });
   }, [loans, searchTerm]);
@@ -104,7 +105,7 @@ export default function LoanHistoryPage() {
             ) : (
                <TableRow>
                 <TableCell colSpan={6} className="h-24 text-center">
-                  Tidak ada data riwayat peminjaman yang selesai.
+                   {searchTerm ? `Tidak ada riwayat untuk "${searchTerm}".` : "Tidak ada data riwayat peminjaman yang selesai."}
                 </TableCell>
               </TableRow>
             )}
